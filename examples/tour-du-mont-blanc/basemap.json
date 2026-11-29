@@ -1,0 +1,10 @@
+{
+ "source": "topo",
+ "extent": [
+  706278.1413550285,
+  832857.8601952804,
+  5721349.785659585,
+  5799850.613708461
+ ],
+ "attribution": "\u00a9 OpenStreetMap contributors, SRTM | map style \u00a9 OpenTopoMap (CC-BY-SA)"
+}

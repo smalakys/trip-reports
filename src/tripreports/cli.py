@@ -11,6 +11,7 @@ from . import SCHEMA_VERSION
 
 
 def _cmd_build(args) -> int:
+    """``tripreport build``: build each requested language and print what was written."""
     from .build import build_report
 
     langs = args.lang or [None]
@@ -29,6 +30,7 @@ def _cmd_build(args) -> int:
 
 
 def _cmd_compress(args) -> int:
+    """``tripreport compress``: write a smaller copy of a PDF."""
     from .compress import compress_pdf
 
     out = compress_pdf(args.src, args.dst, ppi=args.ppi, quality=args.quality)
@@ -37,6 +39,7 @@ def _cmd_compress(args) -> int:
 
 
 def _cmd_validate(args) -> int:
+    """``tripreport validate``: check the trip file, the files it lists and the track."""
     from .analysis import analyse
     from .build import _check_files
     from .schema import load_trip
@@ -52,6 +55,7 @@ def _cmd_validate(args) -> int:
 
 
 def _cmd_schema(args) -> int:
+    """``tripreport schema``: print the JSON Schema or write it to a file."""
     from .schema import json_schema
 
     text = json.dumps(json_schema(), indent=2, ensure_ascii=False) + "\n"
@@ -87,6 +91,7 @@ def _clean_tracks(src: Path, every: int) -> list:
 
 
 def _write_gpx(tracks: list, dest: str | Path, note: str) -> None:
+    """Write cleaned tracks to ``dest`` and print how many points it holds."""
     import gpxpy.gpx
 
     out = gpxpy.gpx.GPX()
@@ -105,6 +110,7 @@ def _cmd_clean_gpx(args) -> int:
 
 
 def _first_time(track):
+    """The earliest timestamp in a GPX track, or None if it has none."""
     times = [p.time for s in track.segments for p in s.points if p.time is not None]
     return min(times) if times else None
 
@@ -130,6 +136,7 @@ def _cmd_merge_gpx(args) -> int:
 
 
 def _cmd_sample(args) -> int:
+    """``tripreport sample``: write the fictional sample trip to an empty folder."""
     from .sample import create_sample
 
     dest = Path(args.dest)
@@ -161,6 +168,7 @@ photos: []
 
 
 def _cmd_init(args) -> int:
+    """``tripreport init``: create a trip folder with a starter trip file."""
     dest = Path(args.dest)
     if dest.exists() and any(dest.iterdir()):
         print(f"error: {dest} is not empty", file=sys.stderr)
@@ -172,6 +180,7 @@ def _cmd_init(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Parse the command line and run the chosen command; returns the exit code."""
     ap = argparse.ArgumentParser(prog="tripreport", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
 

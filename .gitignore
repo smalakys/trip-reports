@@ -229,3 +229,6 @@ out/
 # private reports and trips (real data): never committed
 /reports/
 /trips/
+
+# example generators: downloaded route cache (rebuilt on demand)
+examples/_tools/brcache/

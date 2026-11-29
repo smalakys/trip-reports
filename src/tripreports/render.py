@@ -9,9 +9,10 @@ token values. All sizes are in points.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape as _xml_escape
 
 from PIL import Image as PILImage
 from reportlab.graphics import renderPDF
@@ -58,6 +59,7 @@ _FONT_FILES = {
 
 
 def register_fonts() -> None:
+    """Register the bundled Barlow fonts with ReportLab (system fonts are never used)."""
     for name, file in _FONT_FILES.items():
         if name not in pdfmetrics.getRegisteredFontNames():
             pdfmetrics.registerFont(TTFont(name, str(FONTS_DIR / file)))
@@ -71,6 +73,8 @@ def register_fonts() -> None:
 
 @dataclass
 class Palette:
+    """The theme's colours as ReportLab colours, by role."""
+
     ink: Color
     muted: Color
     line: Color
@@ -89,6 +93,7 @@ class Palette:
 
 
 def palette(theme: dict) -> Palette:
+    """The palette of a resolved theme."""
     c = theme["colors"]
     h = lambda n: HexColor(c[n][:7])  # noqa: E731 (strip any alpha)
     return Palette(
@@ -113,10 +118,11 @@ def _hyphenator(lang: str):
 
 
 def make_styles(pal: Palette, lang: str, justify: bool) -> dict[str, ParagraphStyle]:
+    """Paragraph styles of the report for a language (hyphenation) and alignment."""
     code = {"lt": "lt", "en": "en_GB"}.get(lang)
     hyph = _hyphenator(code) if code else None
-    base = dict(fontName=BODY, textColor=pal.ink, hyphenationLang=hyph, allowWidows=0, allowOrphans=0,
-                splitLongWords=1)
+    base = {"fontName": BODY, "textColor": pal.ink, "hyphenationLang": hyph, "allowWidows": 0, "allowOrphans": 0,
+                "splitLongWords": 1}
     body = ParagraphStyle("body", fontSize=10, leading=13.6, alignment=TA_JUSTIFY if justify else TA_LEFT,
                           spaceAfter=8, **base)
     s = {"body": body}
@@ -161,16 +167,16 @@ def make_styles(pal: Palette, lang: str, justify: bool) -> dict[str, ParagraphSt
 # --------------------------------------------------------------------------------------------
 
 class Heading(Paragraph):
-    """A heading that registers itself in the contents and the PDF outline.
-
-    """
+    """A heading that registers itself in the contents and the PDF outline."""
 
     def __init__(self, text, style, level, key, toc_text, prefix: str = ""):
+        """A heading paragraph that also carries its outline and contents entry."""
         super().__init__(text, style)
         self.toc_level, self.toc_key, self.toc_text = level, key, toc_text
         self.toc_prefix = prefix
 
     def draw(self):
+        """Draw the heading paragraph."""
         super().draw()
 
 
@@ -178,10 +184,12 @@ class BulletItem(Paragraph):
     """A list item with a small square bullet centred on the first line's x-height."""
 
     def __init__(self, text, style, color: Color, size: float = 2.8):
+        """A list item with a square bullet in ``color``."""
         super().__init__(text, style)
         self.bullet_color, self.bullet_size = color, size
 
     def draw(self):
+        """Draw the bullet and the text."""
         super().draw()
         st = self.style
         baseline = self.height - pdfmetrics.getAscent(st.fontName, st.fontSize)
@@ -195,6 +203,7 @@ class GradeBadge(Flowable):
     """A route's grade as a pill: grading system in small caps, then the grade as written."""
 
     def __init__(self, grade: str, system: str, key: bool, pal: Palette, on_dark: bool = False, ski: bool = False):
+        """Measure the pill for ``grade`` and ``system`` in the given style."""
         super().__init__()
         self.grade, self.system, self.key, self.pal, self.on_dark = grade, system.upper(), key, pal, on_dark
         self.ski = ski
@@ -204,9 +213,11 @@ class GradeBadge(Flowable):
         self.w = 11 + self.sys_w + (3 if system else 0) + self.grade_w
 
     def wrap(self, aw, ah):
+        """The pill's fixed size."""
         return self.w, self.h
 
     def draw(self):
+        """Draw the pill: orange, blue (ski and ice grades), or outlined."""
         c, p = self.canv, self.pal
         if self.ski:
             fill, stroke, fg, sysc = p.ski, p.ski, p.on_action, p.on_action
@@ -237,18 +248,23 @@ class Vector(Flowable):
     """An SVG figure drawn as vector graphics at a given width."""
 
     def __init__(self, svg_path: Path, width: float, under: Path | None = None):
+        """An SVG figure scaled to ``width``, optionally over a raster image ``under``."""
         super().__init__()
         self.under = under
         d = svg2rlg(str(svg_path))
+        if d is None:
+            raise ValueError(f"cannot read the figure {svg_path}")
         s = width / d.width
         d.scale(s, s)
         d.width, d.height = d.width * s, d.height * s
         self.drawing, self.width, self.height = d, d.width, d.height
 
     def wrap(self, aw, ah):
+        """The figure's size at the given width."""
         return self.width, self.height
 
     def draw(self):
+        """Draw the raster underlay, if any, then the vector figure."""
         if self.under is not None:
             self.canv.drawImage(str(self.under), 0, 0, self.width, self.height)
         renderPDF.draw(self.drawing, self.canv, 0, 0)
@@ -258,11 +274,21 @@ class Vector(Flowable):
 # Content helpers
 # --------------------------------------------------------------------------------------------
 
+_NUM_UNIT = re.compile(r"(\d) (m|km|°C|°|val\.|min\.|h|%)(?=[\s,.;:)–-]|$)")
+
+
+def escape(text: str) -> str:
+    """XML-escaped text in which a number keeps its unit on the same line ("4003 m", "−15 °C")."""
+    return _xml_escape(_NUM_UNIT.sub("\\1\u00a0\\2", text))
+
+
 def markup(text: str) -> str:
+    """Plain text as escaped paragraph markup, line breaks kept."""
     return escape(text).replace("\n", "<br/>")
 
 
 def runs_markup(paras: list[list[dict]]) -> list[str]:
+    """Paragraphs of bold and italic runs as escaped paragraph markup."""
     out = []
     for para in paras:
         parts = []
@@ -315,7 +341,10 @@ def crop_to_fill(src: Path, dst: Path, w: float, h: float) -> Path:
 # --------------------------------------------------------------------------------------------
 
 class Report(BaseDocTemplate):
+    """The ReportLab document: page templates, title page and the story built from the document model."""
+
     def __init__(self, path: str, doc: dict, build_dir: Path):
+        """Set up the page geometry, styles and page templates for the document model ``doc``."""
         self.d = doc
         self.theme = doc["theme"]
         self.pal = palette(self.theme)
@@ -341,16 +370,17 @@ class Report(BaseDocTemplate):
 
     # ---- page furniture --------------------------------------------------------------------
     def _background(self, c) -> None:
+        """Fill the page with the theme's page colour."""
         c.setFillColor(self.pal.page)
         c.rect(0, 0, self.W, self.H, stroke=0, fill=1)
 
     def _body_page(self, c, doc) -> None:
+        """Draw a body page: background, the association and report kind on top, title and page number below."""
         c.saveState()
         self._background(c)
         c.setFillColor(self.pal.muted)
         c.setFont(BODY, 6)
         c.drawString(self.ml, self.H - 43, f"{self.d['cover']['association']} · {self.d['cover']['kind']}")
-        c.setFillColor(self.pal.muted)
         title = self.d["meta"]["title"]
         num = str(doc.page)
         c.drawRightString(self.W - self.mr, 29, num)
@@ -358,6 +388,7 @@ class Report(BaseDocTemplate):
         c.restoreState()
 
     def _cover_page(self, c, doc) -> None:
+        """Draw the title page: photo, title block, grade pills, headline numbers and the association."""
         cv, p = self.d["cover"], self.pal
         c.saveState()
         c.setFillColor(p.inverse)
@@ -377,7 +408,8 @@ class Report(BaseDocTemplate):
         gap = 18   # space between the title and the subtitle: more than the title's own line gap
         region = (y - 24) - (stats_y + 46)      # from just under the photo to just over the numbers
         avail = region - (46 if cv["badges"] else 0) - gap
-        title = sub = None
+        title: Paragraph | None = None
+        sub: Paragraph | None = None
         for t_size, s_size in ((46, 24), (40, 21), (34, 18), (30, 16), (26, 14)):
             title = Paragraph(markup(cv["title"]), ParagraphStyle(
                 "ct", fontName=DISPLAY, fontSize=t_size, leading=t_size * 1.02, textColor=p.on_inverse))
@@ -396,6 +428,7 @@ class Report(BaseDocTemplate):
         # the title block sits a little above the middle of the space between photo and numbers
         block = th + (gap + sh if sub else 0) + (28 if cv["badges"] else 0)
         y -= 24 + min(max((region - block) * 0.4, 16), 40)
+        assert title is not None     # the loop above always runs
         title.drawOn(c, x, y - th)
         y -= th
         if sub:
@@ -433,6 +466,7 @@ class Report(BaseDocTemplate):
         c.restoreState()
 
     def _cover_stats(self, c, x: float, y: float, stats: list[dict]) -> None:
+        """Draw the headline numbers of the title page in a row."""
         p = self.pal
         col_w = self.tw / len(stats)
         for i, s in enumerate(stats):
@@ -460,8 +494,9 @@ class Report(BaseDocTemplate):
                 c.setFillAlpha(1)
 
     # ---- contents and outline --------------------------------------------------------------
-    def afterFlowable(self, flowable) -> None:
+    def afterFlowable(self, flowable) -> None:  # noqa: N802 (ReportLab's hook name)
         # headings kept together with a table sit inside a KeepTogether: register those too
+        """Register headings for the PDF outline and contents once they are placed on a page."""
         for inner in getattr(flowable, "_content", []):
             if isinstance(inner, Heading):
                 self._register(inner)
@@ -469,16 +504,17 @@ class Report(BaseDocTemplate):
             self._register(flowable)
 
     def _register(self, flowable: Heading) -> None:
-        if True:
-            key = flowable.toc_key
-            self.canv.bookmarkPage(key)
-            self.canv.addOutlineEntry(flowable.toc_text, key, level=flowable.toc_level, closed=False)
-            if (flowable.toc_level == 0 or (flowable.toc_level == 1 and not flowable.toc_prefix)) \
-                    and flowable.toc_text != self._toc_title:
-                self.notify("TOCEntry", (flowable.toc_level, flowable.toc_text, self.page, key))
+        """Add a heading to the PDF outline and, for the main levels, the table of contents."""
+        key = flowable.toc_key
+        self.canv.bookmarkPage(key)
+        self.canv.addOutlineEntry(flowable.toc_text, key, level=flowable.toc_level, closed=False)
+        if (flowable.toc_level == 0 or (flowable.toc_level == 1 and not flowable.toc_prefix)) \
+                and flowable.toc_text != self._toc_title:
+            self.notify("TOCEntry", (flowable.toc_level, flowable.toc_text, self.page, key))
 
     # ---- story -----------------------------------------------------------------------------
     def heading(self, text: str, level: int, prefix: str = "", skip_toc: bool = False) -> list:
+        """A heading flowable of ``level`` (0-2), with an optional coloured prefix."""
         self._n += 1
         key = f"h{self._n}"
         style = self.styles[("h1", "h2", "h3")[level]]
@@ -489,7 +525,8 @@ class Report(BaseDocTemplate):
         return [Heading(label, style, level, key, (f"{prefix}  {text}" if prefix else text), prefix=prefix)]
 
     def build_story(self) -> list:
-        S = self.styles
+        """Turn the document model's blocks into ReportLab flowables."""
+        st = self.styles
         story: list = [NextPageTemplate("body"), PageBreak()]
         self._toc_title = ""
         first = True
@@ -507,26 +544,26 @@ class Report(BaseDocTemplate):
             elif t == "h2":
                 story += self.heading(b["text"], 1, b["prefix"])
             elif t == "paras":
-                story += [Paragraph(m, S["body"]) for m in runs_markup(b["paras"])]
+                story += [Paragraph(m, st["body"]) for m in runs_markup(b["paras"])]
             elif t == "labeled":
                 for item in b["items"]:
                     label = item["label"]
                     sep = "" if label.endswith((".", ":")) else "."
                     ms = runs_markup(item["paras"])
-                    story.append(Paragraph(f"<b>{escape(label + sep)}</b> {ms[0]}", S["body"]))
-                    story += [Paragraph(m, S["body"]) for m in ms[1:]]
+                    story.append(Paragraph(f"<b>{escape(label + sep)}</b> {ms[0]}", st["body"]))
+                    story += [Paragraph(m, st["body"]) for m in ms[1:]]
             elif t == "bullets":
                 if b.get("plain"):
-                    story += [Paragraph(markup(i), S["body"]) for i in b["items"]]
+                    story += [Paragraph(markup(i), st["body"]) for i in b["items"]]
                 else:
-                    story += [BulletItem(markup(i), S["bullet"], self.pal.muted) for i in b["items"]]
+                    story += [BulletItem(markup(i), st["bullet"], self.pal.muted) for i in b["items"]]
                     story.append(Spacer(1, 4))
             elif t == "table":
                 tbl = self.table(b)
-                lead = []          # every heading right above the table (a section and its subsection)
+                lead: list[Heading] = []          # every heading right above the table (a section and its subsection)
                 while story and isinstance(story[-1], Heading):
                     lead.insert(0, story.pop())
-                note_style = S["footnote"] if b.get("after_style") == "footnote" else S["body"]
+                note_style = st["footnote"] if b.get("after_style") == "footnote" else st["body"]
                 after = [Spacer(1, 4 if b.get("after_style") == "footnote" else 8),
                          *[Paragraph(m, note_style) for m in runs_markup(b["after"])]] \
                     if b.get("after") else []    # a note on the table, kept on the page with its end
@@ -559,7 +596,7 @@ class Report(BaseDocTemplate):
                     ("VALIGN", (0, 0), (-1, -1), "TOP"), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                     ("LEFTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0),
                     ("BOTTOMPADDING", (0, 0), (-1, -1), 0)])
-                toc.levelStyles = [S["toc1"], S["toc2"]]
+                toc.levelStyles = [st["toc1"], st["toc2"]]
                 story.append(toc)
             elif t == "photo_pages":
                 story += self.photo_pages(b)
@@ -570,12 +607,14 @@ class Report(BaseDocTemplate):
 
     # ---- tables ----------------------------------------------------------------------------
     def table(self, b: dict) -> Table:
-        S, p = self.styles, self.pal
+        """A table block as a ReportLab table: grade pills, key-value rows, group rows and rules."""
+        st, p = self.styles, self.pal
         cols = b["columns"]
         has_header = any(c["header"] for c in cols)
-        data, styles = [], []
+        data: list[list] = []
+        styles: list[tuple] = []
         if has_header:
-            data.append([Paragraph(markup(c["header"]), S["cell_hr" if c["align"] == "right" else "cell_h"])
+            data.append([Paragraph(markup(c["header"]), st["cell_hr" if c["align"] == "right" else "cell_h"])
                          for c in cols])
         ncols = len(cols)
         r0 = len(data)
@@ -587,18 +626,18 @@ class Report(BaseDocTemplate):
                 span = cell.get("span", 1) if is_dict else 1
                 right = cols[ci]["align"] == "right"
                 if is_dict and cell.get("group"):
-                    inner = [Paragraph(f"<b>{markup(cell['text'])}</b>", S["cell"])]
+                    inner = [Paragraph(f"<b>{markup(cell['text'])}</b>", st["cell"])]
                     cells = [inner[0]]
                     badges = [GradeBadge(bd["grade"], bd["system"], True, p, ski=bd.get("ski", False))
                               for bd in cell.get("badges", [])]
                     cells += badges
                     if cell["note"]:
-                        cells.append(Paragraph(markup(cell["note"]), S["caption"]))
-                    fs = S["cell"].fontSize
+                        cells.append(Paragraph(markup(cell["note"]), st["caption"]))
+                    fs = st["cell"].fontSize
                     widths = [pdfmetrics.stringWidth(cell["text"], SEMI, fs) + 12]
                     widths += [gb.w + 8 for gb in badges]
                     if cell["note"]:
-                        widths.append(pdfmetrics.stringWidth(cell["note"], BODY, S["caption"].fontSize) + 14)
+                        widths.append(pdfmetrics.stringWidth(cell["note"], BODY, st["caption"].fontSize) + 14)
                     t = Table([cells], colWidths=widths, hAlign="LEFT")
                     t.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
                                            ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
@@ -606,7 +645,7 @@ class Report(BaseDocTemplate):
                     out.append(t)
                     styles += [("SPAN", (ci, r), (ci + span - 1, r)), ("TOPPADDING", (0, r), (-1, r), 10)]
                 elif is_dict and cell.get("heading"):    # a route's own row inside a table of its sections
-                    out.append(Paragraph(markup(cell["text"]), S["cell_b"]))
+                    out.append(Paragraph(markup(cell["text"]), st["cell_b"]))
                     styles.append(("TOPPADDING", (0, r), (-1, r), 10))
                 elif is_dict and cell.get("badges"):
                     gbs = [GradeBadge(bd["grade"], bd["system"], bd["key"], p, ski=bd.get("ski", False))
@@ -621,7 +660,7 @@ class Report(BaseDocTemplate):
                                                 ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
                         out.append(bt)
                 elif is_dict and "lines" in cell:      # key-value text with bold and grey runs
-                    out.append(Paragraph(lines_markup(cell["lines"], "#" + p.muted.hexval()[2:]), S["cell"]))
+                    out.append(Paragraph(lines_markup(cell["lines"], "#" + p.muted.hexval()[2:]), st["cell"]))
                 elif is_dict and cell.get("badge"):
                     bd = cell["badge"]
                     out.append(GradeBadge(bd["grade"], bd["system"], bd["key"], p, ski=bd.get("ski", False)))
@@ -633,7 +672,7 @@ class Report(BaseDocTemplate):
                         "cell_r" if right else "cell")
                     if is_dict and cell.get("muted"):
                         sty = "cell_mk" if key else "cell_m"
-                    out.append(Paragraph(markup(txt), S[sty]))
+                    out.append(Paragraph(markup(txt), st[sty]))
                     if span > 1:
                         styles.append(("SPAN", (ci, r), (ci + span - 1, r)))
                 out += [""] * (span - 1)
@@ -643,7 +682,7 @@ class Report(BaseDocTemplate):
                 styles.append(("LINEABOVE", (0, r), (-1, r), 0.25, p.rule))
         total_w = sum(c["width"] for c in cols)
         widths = [self.tw * c["width"] / total_w for c in cols]
-        ts = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ts: list[tuple] = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 6),
               ("RIGHTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 4.2),
               ("BOTTOMPADDING", (0, 0), (-1, -1), 4.8)]
         if has_header:
@@ -657,17 +696,19 @@ class Report(BaseDocTemplate):
 
     # ---- figures and photos ----------------------------------------------------------------
     def figure(self, b: dict) -> KeepTogether:
+        """A figure block kept together on one page."""
         return KeepTogether(self.figure_parts(b))
 
     def figure_parts(self, b: dict) -> list:
-        S = self.styles
-        parts = [Paragraph(markup(b["headline"]), S["fig_title"]), Paragraph(markup(b["subtitle"]), S["fig_sub"]),
+        """A figure block's title, subtitle, image, source and caption as flowables."""
+        st = self.styles
+        parts = [Paragraph(markup(b["headline"]), st["fig_title"]), Paragraph(markup(b["subtitle"]), st["fig_sub"]),
                  Vector(self.build_dir / b["image"], self.tw,
                         under=self.build_dir / b["under"] if b.get("under") else None)]
         if b["source"]:
-            parts.append(Paragraph(markup(b["source"]), S["source"]))
+            parts.append(Paragraph(markup(b["source"]), st["source"]))
         if b["caption"]:
-            parts.append(Paragraph(markup(b["caption"]), S["caption"]))
+            parts.append(Paragraph(markup(b["caption"]), st["caption"]))
         parts.append(Spacer(1, 14))
         return parts
 
@@ -682,6 +723,7 @@ class Report(BaseDocTemplate):
                                        self.styles["photo_caption"]), Spacer(1, 12)])
 
     def photo_pages(self, b: dict) -> list:
+        """The photo pages: each picture at its size with its caption, a page break between pages."""
         out: list = []
         for pi, pg in enumerate(b["pages"]):
             if pi:
@@ -702,6 +744,7 @@ class Report(BaseDocTemplate):
 
 
 def render_pdf(doc: dict, out_pdf: Path, build_dir: Path) -> None:
+    """Render the document model to ``out_pdf`` (two passes, so contents and outline resolve)."""
     from reportlab import rl_config
 
     rl_config.invariant = 1

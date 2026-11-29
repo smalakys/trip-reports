@@ -2,6 +2,7 @@
   "$defs": {
     "Accommodation": {
       "additionalProperties": false,
+      "description": "Where one night was spent.",
       "properties": {
         "date": {
           "format": "date",
@@ -84,7 +85,7 @@
     },
     "BaseCamp": {
       "additionalProperties": false,
-      "description": "The base camp of a high-altitude expedition. Adds the expedition altitude chart: every day from\narrival to departure with its lowest and highest point and the altitude slept at.",
+      "description": "The base camp of a high-altitude expedition.\n\nAdds the expedition altitude chart: every day from arrival to departure with its lowest and highest\npoint and the altitude slept at.",
       "properties": {
         "altitude_m": {
           "title": "Altitude M",
@@ -260,6 +261,7 @@
     },
     "Cover": {
       "additionalProperties": false,
+      "description": "The title page's photo and the small line above the title.",
       "properties": {
         "image": {
           "description": "Path relative to the trip folder.",
@@ -294,6 +296,7 @@
     },
     "Day": {
       "additionalProperties": false,
+      "description": "One diary day.",
       "properties": {
         "date": {
           "format": "date",
@@ -353,7 +356,7 @@
     },
     "MapDetail": {
       "additionalProperties": false,
-      "description": "A second, zoomed-in map under the route map and profile: the same track over a smaller window,\nto show the important part (a traverse, the couloirs) that is too small on the whole-route map.\nGive the window either as an altitude (``above_m``: the part of the track above it) or as\n``bounds``.",
+      "description": "A second, zoomed-in map under the route map and profile.\n\nThe same track over a smaller window, to show the important part (a traverse, the couloirs) that is\ntoo small on the whole-route map. Give the window either as an altitude (``above_m``: the part of the\ntrack above it) or as ``bounds``.",
       "properties": {
         "above_m": {
           "anyOf": [
@@ -429,7 +432,7 @@
     },
     "MapOverview": {
       "additionalProperties": false,
-      "description": "Map and elevation profile of the whole outing (every GPX file together), placed before the\nfigures of the individual tracks. Needs several GPX files.",
+      "description": "Map and elevation profile of the whole outing (every GPX file together).\n\nPlaced before the figures of the individual tracks. Needs several GPX files.",
       "properties": {
         "name": {
           "anyOf": [
@@ -456,6 +459,7 @@
     },
     "MapSettings": {
       "additionalProperties": false,
+      "description": "How the route map is drawn.",
       "properties": {
         "basemap": {
           "default": "plain",
@@ -521,6 +525,7 @@
     },
     "Peak": {
       "additionalProperties": false,
+      "description": "A summit reached on the trip.",
       "properties": {
         "name": {
           "title": "Name",
@@ -647,6 +652,32 @@
           "description": "Ski grading system shown on its badge, e.g. Toponeige.",
           "title": "Ski Grade System"
         },
+        "ice_grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Water-ice grade of the route, as the guidebook writes it, e.g. 'WI4'. Shown as a blue badge beside the climbing grade.",
+          "title": "Ice Grade"
+        },
+        "ice_grade_system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ice grading system shown on its badge (usually left out: 'WI4' says it).",
+          "title": "Ice Grade System"
+        },
         "climbers": {
           "anyOf": [
             {
@@ -673,6 +704,7 @@
     },
     "Person": {
       "additionalProperties": false,
+      "description": "A participant.",
       "properties": {
         "name": {
           "title": "Name",
@@ -758,6 +790,7 @@
     },
     "Photo": {
       "additionalProperties": false,
+      "description": "A photo for the photo pages.",
       "properties": {
         "file": {
           "description": "Path relative to the trip folder.",
@@ -798,6 +831,7 @@
     },
     "RouteGroup": {
       "additionalProperties": false,
+      "description": "A route (or part of a trip) with its technical sections.",
       "properties": {
         "name": {
           "title": "Name",
@@ -855,6 +889,32 @@
           "description": "Ski grading system on its badge, e.g. Toponeige.",
           "title": "Ski Grade System"
         },
+        "ice_grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Water-ice grade, e.g. 'WI4'; a blue badge after the grade (like a ski grade).",
+          "title": "Ice Grade"
+        },
+        "ice_grade_system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ice grading system on its badge (usually left out).",
+          "title": "Ice Grade System"
+        },
         "note": {
           "anyOf": [
             {
@@ -907,6 +967,19 @@
           ],
           "default": null,
           "title": "Grade"
+        },
+        "ice_grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Water-ice grade of this section, e.g. 'WI4': a blue badge.",
+          "title": "Ice Grade"
         },
         "pitches": {
           "anyOf": [
@@ -1006,7 +1079,7 @@
     },
     "TrackFile": {
       "additionalProperties": false,
-      "description": "One GPX file of a trip with several. Each file gets its own route map and elevation profile,\nunless ``figures`` is false.",
+      "description": "One GPX file of a trip with several.\n\nEach file gets its own route map and elevation profile, unless ``figures`` is false.",
       "properties": {
         "file": {
           "description": "Path relative to the trip folder.",
@@ -1047,6 +1120,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "A trip file: the whole content of one report.",
   "properties": {
     "schema_version": {
       "const": 1,
@@ -1245,6 +1319,32 @@
       "default": null,
       "description": "Ski grading system on its pill (default 'Toponeige').",
       "title": "Ski Grade System"
+    },
+    "ice_grade": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Overall water-ice grade of the trip, e.g. 'WI4': the hardest ice pitch. A blue pill on the title page (like a ski grade), and written after the grade in the general information.",
+      "title": "Ice Grade"
+    },
+    "ice_grade_system": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Ice grading system on its pill (usually left out).",
+      "title": "Ice Grade System"
     },
     "participants": {
       "items": {

@@ -1,0 +1,27 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ghostscript (the web copy of the PDF)
+        run: sudo apt-get update && sudo apt-get install -y ghostscript
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -e ".[dev,tiles]"
+      - name: Lint (ruff)
+        run: make lint
+      - name: Types (mypy)
+        run: make typecheck
+      - name: Tests (offline)
+        run: make test

@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=../../schema/trip.schema.json
+# EXAMPLE (ledo klasė). A fictional ascent of a real route: the team, the diary, the times and the
+# pictures are invented; the GPS track is synthetic (hand-placed points on the glacier and in the gully,
+# with GPS-like noise). Pitch grades are given as the route is commonly described: check a current
+# guidebook and the conditions before you rely on them. The pictures in photos/ are drawn.
+# The water-ice grade (ice_grade) is shown as a blue pill next to the alpine grade.
+schema_version: 1
+languages: [lt]
+
+title: Goulotte Chéré
+subtitle: Triangle du Tacul
+cover:
+  image: photos/cover.jpg
+  kicker: Įkopimo ataskaita
+
+start_date: 2026-04-11
+end_date: 2026-04-12
+timezone: Europe/Paris
+region: Mont Blanc masyvas
+country: Prancūzija
+kind: Ledo klasė
+grade: D
+ice_grade: WI4
+
+participants:
+  - name: Ieva Šalnaitė
+    reporter: true
+    contact: ieva.salnaite@example.com
+    experience:
+      - ledo kriokliai Cogne slėnyje iki WI4
+      - Mont Blanc du Tacul (4 248 m)
+      - Gran Paradiso (4 061 m)
+  - name: Lukas Gruodis
+    experience:
+      - ledo kriokliai Rjukan apylinkėse iki WI4+
+      - Arête des Cosmiques (Aiguille du Midi)
+      - Allalinhorn (4 027 m)
+
+route_description: >-
+  Goulotte Chéré – siauras ledo kuluaras šiaurinėje Triangle du Tacul sienoje, virš Col du Midi
+  plynaukštės. Maršrutas trumpas, apie 250 m, tačiau beveik visas eina statų ledą: septynios virvės,
+  iš kurių sunkiausia – trečia, siauriausioje kuluaro vietoje (WI4). Viršuje kuluaras išeina į sniego
+  šlaitą po Triangle du Tacul keteromis, iš kur nusileidžiama virve tuo pačiu keliu.
+
+
+  Dėl lengvo priėjimo nuo Aiguille du Midi keltuvo tai vienas populiariausių ledo maršrutų Mont Blanc
+  masyve: kuluaras laikomas geru pirmuoju ilgesniu aukštikalnių ledo maršrutu. Sezono metu maršrute
+  dažnai kopia kelios komandos vienu metu, todėl ledas dažnai būna išdaužytas, o iš viršaus krenta
+  ledo gabalai.
+
+routes:
+  - name: Goulotte Chéré
+    grade: D
+    grade_system: Alpine
+    ice_grade: WI4
+    note: Apie 250 m, 7 virvės; mums 4:25 į viršų
+    sections:
+      - name: Refuge des Cosmiques – pakraštinis plyšys
+        note: Ledynu pro Col du Midi, 45 min.
+      - name: Įėjimas į kuluarą
+        ice_grade: WI3
+        pitches: 1–2
+        leader: Ieva
+        note: Ledas ir firnas, apie 60°
+      - name: Siauriausia vieta
+        ice_grade: WI4
+        pitches: "3"
+        leader: Lukas
+        note: Status, plonas ledas; apie 10 m beveik vertikaliai
+      - name: Viršutinis kuluaras
+        ice_grade: WI3+
+        pitches: 4–5
+        leader: Ieva
+        note: Ledo laipteliai, geros stotys
+      - name: Išėjimas
+        grade: 60°
+        pitches: 6–7
+        leader: Lukas
+        note: Firnas iki keteros po Triangle du Tacul
+      - name: Nusileidimas tuo pačiu keliu
+        note: 6 nusileidimai virve nuo įrengtų stočių
+
+route_topos:
+  - file: photos/topo-chere.png
+    caption: "Goulotte Chéré: maršrutas (ištisinė linija) ir nusileidimas virve (punktyrinė linija).\n(Schema: Ieva Šalnaitė)"
+
+route_conditions: >-
+  Balandžio viduryje kuluaras buvo gerai apledėjęs: ledas storas, tik siauriausioje vietoje plonesnis.
+  Pakraštinis plyšys buvo užpustytas, jį peržengėme lengvai. Viršutinėje dalyje ant ledo buvo
+  10–20 cm firno.
+
+
+  Kuluare įrengtos stotys su įgręžtais saugos taškais, jomis naudojomės ir kopdami, ir leisdamiesi.
+  Kitų saugos taškų nėra: tarp stočių saugojomės ledsriegiais.
+
+acclimatisation: >-
+  Savaitę prieš kopimą dvi dienas laipiojome ledu Cogne slėnyje. Pirmą dieną nakvojome Refuge des
+  Cosmiques (3613 m), kad apsiprastume su aukščiu, ir po pietų nuėjome apžiūrėti maršruto.
+
+tactics: >-
+  Kopėme dviese, keisdamiesi pirmaisiais. Pirmą dieną pirmuoju keltuvu pakilome į Aiguille du Midi,
+  nusileidome į Refuge des Cosmiques ir apžiūrėjome kuluarą iš apačios: jame tą dieną kopė trys
+  komandos. Antrą dieną išėjome 06:10, kad būtume pirmieji. Nusileidome virve tuo pačiu keliu ir tą
+  pačią dieną grįžome į Aiguille du Midi.
+
+team_gear:
+  - dvi 60 m pusinės virvės
+  - 12 ledsriegių
+  - 2 mechaniniai kaiščiai, keli kaiščiai
+  - virvelė Abalakovo kilpoms
+personal_gear:
+  - du techniniai ledkirčiai
+  - automatinės katės
+  - apraišai, šalmas
+  - saugojimo ir nusileidimo įranga
+
+accommodation:
+  - {date: 2026-04-11, place: Refuge des Cosmiques, kind: Trobelė, altitude_m: 3613}
+
+support: >-
+  Į Aiguille du Midi kilome keltuvu ir juo grįžome. Nakvojome prižiūrimoje Refuge des Cosmiques
+  trobelėje, kurioje gavome vakarienę ir pusryčius. Gidų paslaugomis nesinaudojome.
+
+conditions: >-
+  Abi dienas buvo giedra ir šalta. Kopimo rytą Col du Midi buvo apie −14 °C, o šiaurinėje sienoje
+  saulės nebuvo visą dieną. Vėjo beveik nebuvo; tik kuluaro viršuje pūtė silpnas pietų vėjas.
+
+days:
+  - date: 2026-04-11
+    title: Aiguille du Midi – Refuge des Cosmiques
+    text: >-
+      Pirmuoju keltuvu pakilome į Aiguille du Midi ir 10:40 pradėjome leistis sniego ketera. Refuge des
+      Cosmiques (3613 m) pasiekėme 11:30. Po pietų per Col du Midi nuėjome iki Triangle du Tacul
+      papėdės apžiūrėti kuluaro ir 15:40 grįžome į trobelę.
+  - date: 2026-04-12
+    title: Goulotte Chéré
+    text: >-
+      Išėjome 06:10 ir 06:55 pasiekėme pakraštinį plyšį, pirmieji tą dieną. Pirmąsias dvi virves lipo
+      Ieva; ledas buvo kietas ir trapus, tad kiekvieną ledsriegį sukome atsargiai. Trečią, sunkiausią
+      virvę lipo Lukas: siauriausioje vietoje ledas buvo plonas, todėl ten užtrukome beveik valandą.
+      Viršutinė kuluaro dalis buvo lengvesnė, ir 11:20 išėjome į sniego šlaitą po keteromis.
+
+
+      Viršuje pailsėjome 25 minutes ir 11:45 pradėjome leistis virve tuo pačiu keliu. Šeši nusileidimai
+      truko beveik dvi valandas, nes pro mus kopė dar dvi komandos. Kuluaro papėdę pasiekėme 13:35,
+      Refuge des Cosmiques – 15:05, o Aiguille du Midi keltuvo stotį – 16:25.
+
+recommendations: >-
+  Kuluare dažnai kopia kelios komandos, todėl verta išeiti kuo anksčiau arba rinktis darbo dieną: iš
+  viršaus krentantis ledas čia – pagrindinis pavojus. Leidžiantis virve ir praleidžiant kopiančius,
+  reikia susitarti, kas kada juda.
+
+
+  Siauriausioje vietoje ledas būna plonas, todėl pravers trumpi ledsriegiai. Grįžtant į Aiguille du Midi
+  sniego ketera po ilgos dienos ilgai užtrunka: verta pasitikrinti paskutinio keltuvo laiką.
+
+gpx: track.gpx
+map:
+  basemap: tiles
+  tile_source: topo
+
+photos:
+  - {file: photos/01-aiguille-du-midi-arete.jpg, caption: "Leidžiamės sniego ketera nuo Aiguille du Midi. (Ieva Šalnaitė, 2026-04-11)"}
+  - {file: photos/02-cosmiques.jpg, caption: "Refuge des Cosmiques vakare. (Ieva Šalnaitė, 2026-04-11)"}
+  - {file: photos/03-approach.jpg, caption: "Einame per Col du Midi link Triangle du Tacul. (Ieva Šalnaitė, 2026-04-12)"}
+  - {file: photos/04-first-pitch.jpg, caption: "Ieva pirmojoje virvėje. (Lukas Gruodis, 2026-04-12)"}
+  - {file: photos/05-narrows.jpg, caption: "Lukas siauriausioje kuluaro vietoje. (Ieva Šalnaitė, 2026-04-12)"}
+  - {file: photos/06-exit.jpg, caption: "Kuluaro viršuje. (Ieva Šalnaitė, 2026-04-12)"}
+  - {file: photos/07-back-to-the-midi.jpg, caption: "Kylame atgal į Aiguille du Midi. (Ieva Šalnaitė, 2026-04-12)"}

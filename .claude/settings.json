@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/tripreport validate:*)",
+      "Bash(.venv/bin/tripreport build:*)",
+      "Bash(.venv/bin/tripreport init:*)",
+      "Bash(.venv/bin/tripreport sample:*)",
+      "Bash(.venv/bin/tripreport clean-gpx:*)",
+      "Bash(.venv/bin/tripreport merge-gpx:*)",
+      "Bash(.venv/bin/tripreport compress:*)",
+      "Bash(.venv/bin/tripreport schema:*)",
+      "Bash(.venv/bin/tripreport --help)",
+      "Bash(make check)",
+      "Bash(make setup)",
+      "Bash(make test)",
+      "Bash(make sample)",
+      "Bash(make schema)",
+      "Bash(make examples)",
+      "Bash(make preview:*)",
+      "Bash(make lint)",
+      "Bash(make typecheck)",
+      "Bash(make qa)",
+      "Bash(make coverage)"
+    ],
+    "deny": [
+      "Bash(git add reports:*)",
+      "Bash(git add trips:*)",
+      "Bash(git add -f reports:*)",
+      "Bash(git add -f trips:*)"
+    ]
+  }
+}

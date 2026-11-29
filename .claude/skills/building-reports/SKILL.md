@@ -26,5 +26,10 @@ one behind.
 4. Several languages: build each one (`--lang lt`, `--lang en`); each gets its own web copy.
 5. In your final message name both files and their sizes.
 6. `tripreport compress <src.pdf> [dst]` makes the web copy of a PDF that was built earlier.
+7. Before you call a report finished, look at the page images (`--png <dir> --ppi 70`, the Read tool shows
+   them): see "Pages" in the `reviewing-reports` skill. Warnings from the build usually mean a wrong date,
+   timezone or coordinate (`preparing-gpx`).
+8. The example reports: `make examples` rebuilds them and copies each web copy to `examples/<name>/report-lt.pdf`
+   (committed); run it after any change that affects their output, and `make test`.
 
 `out/` is git-ignored: never commit either PDF.

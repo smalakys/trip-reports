@@ -30,6 +30,8 @@ class GroupView:
 
 @dataclass
 class Analysis:
+    """Everything computed from the track for one report: statistics, rests, summits and warnings."""
+
     track: gs.Track
     days: list[gs.DayStats]
     day_start_idx: list[int]
@@ -43,6 +45,7 @@ class Analysis:
 
 
 def analyse(trip: Trip, trip_dir: Path) -> Analysis:
+    """Load the trip's GPX files and compute per-day and total statistics, rests, summit times and warnings."""
     files = trip.gpx_files()
     track = gs.load_gpx([trip_dir / f.file for f in files], trip.timezone)
     parts = [gs.load_gpx(trip_dir / f.file, trip.timezone) for f in files] if len(files) > 1 else []
@@ -76,13 +79,13 @@ def analyse(trip: Trip, trip_dir: Path) -> Analysis:
     for p in trip.peaks:
         when: dt.datetime | None = None
         if p.time is not None:
-            date = p.date
-            if date is None and p.lat is not None and p.lon is not None:
+            on = p.date
+            if on is None and p.lat is not None and p.lon is not None:
                 found = gs.find_summit(track, p.lat, p.lon)
-                date = found.date() if found else None
-            if date is not None:
+                on = found.date() if found else None
+            if on is not None:
                 hh, mm = map(int, p.time.split(":"))
-                when = dt.datetime.combine(date, dt.time(hh, mm), tzinfo=tz)
+                when = dt.datetime.combine(on, dt.time(hh, mm), tzinfo=tz)
         elif p.lat is not None and p.lon is not None:
             when = gs.find_summit(track, p.lat, p.lon)
             if when is None:
@@ -144,8 +147,9 @@ def acclimatisation_points(an: Analysis, day_label) -> tuple[list[DayPoint], tup
     timed = [p for p in an.peaks if p.time is not None]
     if timed:
         top = max(timed, key=lambda p: p.elevation_m)
+        top_time = top.time
         for i, d in enumerate(an.days):
-            if d.start <= top.time <= d.end:
+            if top_time is not None and d.start <= top_time <= d.end:
                 # plot the day's high point (GPS) at the day, label with the official height
                 summit = (top.name, top.elevation_m, i)
                 break
@@ -154,7 +158,9 @@ def acclimatisation_points(an: Analysis, day_label) -> tuple[list[DayPoint], tup
 
 def night_at(trip: Trip, date: dt.date) -> float | None:
     """Altitude of the night after ``date``: its accommodation entry, else base camp during the stay.
-    None when the trip has no base camp or the date is outside the stay."""
+
+    None when the trip has no base camp or the date is outside the stay.
+    """
     bc = trip.base_camp
     if bc is None or not bc.arrival <= date < bc.departure:
         return None
@@ -169,8 +175,10 @@ def resting(trip: Trip, date: dt.date) -> bool:
 
 
 def expedition_days(trip: Trip, days: list[gs.DayStats]) -> list[AltDay]:
-    """Every day from arrival at base camp to departure: where it started and ended (the nights before
-    and after it), its lowest and highest point, and where the night after it was spent.
+    """Every day from arrival at base camp to departure, for the expedition altitude chart.
+
+    For each day: where it started and ended (the nights before and after it), its lowest and highest
+    point, and where the night after it was spent.
 
     A night with an accommodation entry is at that altitude, every other night at base camp. A day
     with a track takes its lowest and highest point from it; a day without one (rest, a day in a high

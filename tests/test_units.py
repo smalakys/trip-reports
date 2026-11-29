@@ -48,7 +48,7 @@ def test_tokens_resolve_for_both_modes():
     assert light["colors"]["ink"] != dark["colors"]["ink"]
     assert light["colors"]["brand"] == dark["colors"]["brand"]
     assert px_to_pt("16px") == 12.0 and light["type"]["body"]["size"] == 12.0
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="unknown mode"):
         load_theme(mode="sepia")
 
 
@@ -59,10 +59,10 @@ def test_localised_text_fallbacks():
 
 
 def test_trip_requires_both_lat_and_lon():
-    base = dict(title="t", cover={"image": "c.jpg"}, start_date="2025-01-01", end_date="2025-01-02",
-                region="r", participants=[{"name": "n"}])
+    base = {"title": "t", "cover": {"image": "c.jpg"}, "start_date": "2025-01-01", "end_date": "2025-01-02",
+                "region": "r", "participants": [{"name": "n"}]}
     Trip.model_validate({**base, "peaks": [{"name": "p", "elevation_m": 4000, "lat": 1, "lon": 2}]})
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="give both lat and lon"):
         Trip.model_validate({**base, "peaks": [{"name": "p", "elevation_m": 4000, "lat": 1}]})
 
 
@@ -118,3 +118,70 @@ def test_rest_days_are_known_from_the_nights():
     # arrival, up to C2, a day in C2, down, departure, after: only the day in C2 is a rest day
     assert [resting(trip, d(2026, 7, n)) for n in (14, 15, 16, 17, 18, 19)] == [
         False, False, True, False, False, False]
+
+
+def test_slow_steady_climbing_is_not_a_rest():
+    """A steep ridge climbed slowly barely moves sideways, but the altitude keeps changing."""
+    from zoneinfo import ZoneInfo
+
+    from tripreports.gpxstats import Track, rests
+
+    tz = ZoneInfo("Europe/Zurich")
+    t0 = dt.datetime(2026, 8, 11, 4, 0, tzinfo=tz)
+    n = 4 * 60                                   # four hours, one point a minute
+    t = np.array([t0 + dt.timedelta(minutes=i) for i in range(n)], dtype=object)
+    ele = np.linspace(3260, 4478, n)             # 1200 m up ...
+    dist = np.linspace(0, 1600, n)               # ... over 1.6 km: slower than the jitter threshold
+    lat = np.full(n, 45.98)
+    lon = np.full(n, 7.67)
+    track = Track(t, lat, lon, ele, ele, dist, tz)
+    assert rests(track) == []
+    flat = Track(t, lat, lon, np.full(n, 3260.0), np.full(n, 3260.0), np.zeros(n), tz)
+    assert len(rests(flat)) == 1                 # a night in the hut still is one
+
+
+def test_numbers_keep_their_units_on_the_line():
+    from tripreports.render import escape
+
+    assert escape("Solvay (4003 m), −15 °C, 3 val. & 10 km") == \
+        "Solvay (4003 m), −15 °C, 3 val. &amp; 10 km"
+    assert escape("5 mažos atotampos") == "5 mažos atotampos"     # only units, not any word
+
+
+def test_a_gps_jump_does_not_split_a_night():
+    """One bad fix in the hut must not cut the night in two; a short walk to another place still does."""
+    from zoneinfo import ZoneInfo
+
+    from tripreports.gpxstats import Track, haversine, rests
+
+    tz = ZoneInfo("Europe/Zurich")
+
+    def track(lats, lons):
+        n = len(lats)
+        t = np.array([dt.datetime(2026, 8, 10, 18, 0, tzinfo=tz) + dt.timedelta(minutes=5 * i)
+                      for i in range(n)], dtype=object)
+        lat, lon = np.array(lats), np.array(lons)
+        step = haversine(lat[:-1], lon[:-1], lat[1:], lon[1:])
+        speed = step / 300.0
+        dist = np.concatenate([[0.0], np.cumsum(np.where(speed < 0.12, 0.0, step))])
+        ele = np.full(n, 3260.0)
+        return Track(t, lat, lon, ele, ele, dist, tz)
+
+    n = 12 * 12                                  # twelve hours, a point every five minutes
+    lat, lon = [45.98] * n, [7.67] * n
+    lat[70] = 45.98 + 60 / 111_320               # one fix 60 m off, then back
+    assert len(rests(track(lat, lon))) == 1
+
+    lat2 = [45.98] * 70 + [45.98 + 300 / 111_320] * (n - 70)   # moved 300 m to another place
+    assert len(rests(track(lat2, lon))) == 2
+
+
+def test_a_theme_file_overrides_only_what_it_names(tmp_path):
+    from tripreports.theme import load_theme
+
+    override = tmp_path / "theme.toml"
+    override.write_text('[page]\nmargin_left_mm = 25\n\n[colors]\nbrand = "#123456"\n', encoding="utf-8")
+    base, theme = load_theme(), load_theme(override)
+    assert theme["page"]["margin_left_mm"] == 25
+    assert theme["page"]["margin_right_mm"] == base["page"]["margin_right_mm"]   # nested tables merge
+    assert theme["colors"]["brand"] == "#123456" and theme["colors"]["ink"] == base["colors"]["ink"]

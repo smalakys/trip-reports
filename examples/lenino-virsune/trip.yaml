@@ -1,0 +1,290 @@
+# yaml-language-server: $schema=../../schema/trip.schema.json
+# EXAMPLE (aukštuminė klasė). A fictional expedition on a real route: the team, the diary, the times and
+# the pictures are invented; the GPS tracks are synthetic (OSM paths to Camp 1, hand-placed points on the
+# glacier and the ridge, with GPS-like noise). Camp positions are taken from OpenStreetMap. Route facts
+# are given as they are commonly described: check current sources before you rely on them. The pictures
+# in photos/ are drawn, not photographed.
+# acclimatisation.gpx (the first rotation) counts in the tables but gets no map; summit.gpx is the push.
+schema_version: 1
+languages: [lt]
+
+title: Lenino viršūnė
+subtitle: Pamyro Alajus, Kirgizija
+cover:
+  image: photos/cover.jpg
+  kicker: Ekspedicijos ataskaita
+
+start_date: 2026-07-04
+end_date: 2026-07-24
+timezone: Asia/Bishkek
+region: Pamyro Alajus
+country: Kirgizija
+kind: Aukštuminė klasė
+
+participants:
+  - name: Eglė Kalnėnaitė
+    leader: true
+    reporter: true
+    contact: egle.kalnenaite@example.com
+    experience:
+      - Elbrusas (5 642 m)
+      - Kazbek (5 054 m)
+      - Mont Blanc (4 806 m)
+      - Chimborazo (6 263 m)
+  - name: Mindaugas Vėjelis
+    experience:
+      - Aconcagua (6 961 m)
+      - Elbrusas (5 642 m)
+      - Matterhorn (4 478 m)
+  - name: Justina Aukštaitė
+    experience:
+      - Kilimanjaro (5 895 m)
+      - Kazbek (5 054 m)
+      - Gran Paradiso (4 061 m)
+
+peaks:
+  - {name: Juchino viršūnė, elevation_m: 5130, lat: 39.41226, lon: 72.83995}
+  - {name: Lenino viršūnė, former_name: Kaufmano, elevation_m: 7134, lat: 39.34367, lon: 72.87793,
+     climbers: [Eglė Kalnėnaitė, Mindaugas Vėjelis]}
+
+gpx:
+  - {file: acclimatisation.gpx, name: Aklimatizacija, figures: false}
+  - {file: summit.gpx, name: Lenino viršūnė}
+
+route_description: >-
+  Lenino viršūnė (7134 m) – aukščiausia Pamyro Alajaus kalnagūbrio viršūnė Kirgizijos ir Tadžikistano
+  pasienyje. Klasikinis maršrutas iš šiaurės prasideda bazinėje stovykloje Achik-Tash slėnyje (3600 m).
+  Per Putešestvennikų perėją (4130 m) takas veda į C1 (4400 m) ant Lenino ledyno morenos. Toliau einama
+  suplyšusiu ledynu per vadinamąją „Skovorodką“ („keptuvę“) – plačią ledyno daubą, kurioje saulėtą dieną būna labai
+  karšta, – iki C2 (5300 m). Nuo C2 stačiais sniego šlaitais kylama į C3 (6100 m) prie Razdelnaja
+  viršūnės, o iš C3 nusileidžiama į balną ir ilga ketera per plynaukštę apie 6900 m pasiekiama viršūnė.
+
+
+  Techniškai maršrutas nesudėtingas, tačiau ilgas: šturmo dieną nuo C3 reikia pakilti daugiau kaip
+  1000 m ir grįžti atgal, o tarp C1 ir C2 ledyne daug plyšių. Pagrindiniai pavojai – aukštis, šaltis ir
+  vėjas keteroje bei lavinos iš šiaurinės Lenino viršūnės sienos virš C2.
+
+
+  Viršūnė iki 1928 m. vadinosi Kaufmano viršūne. Pirmieji į ją 1928 m. užkopė Karl Wien, Eugen Allwein
+  ir Erwin Schneider. Lenino viršūnė – viena iš penkių buvusios Sovietų Sąjungos septyntūkstantinių,
+  už kurias buvo teikiamas Sniego leopardo apdovanojimas. 1990 m. žemės drebėjimo sukelta lavina
+  palaidojo stovyklą apie 5300 m aukštyje: žuvo 43 alpinistai.
+
+routes:
+  - name: Lenino viršūnė, šiaurinis maršrutas per Razdelnaja
+    note: Nuo bazinės stovyklos – apie 3500 m aukščio skirtumo
+    sections:
+      - name: BC – Putešestvennikų perėja – C1
+        note: Takas ir morena; daiktus nešė arkliai
+      - name: C1 – „Skovorodka“ – C2
+        note: Suplyšęs ledynas, ėjome susirišę; karšta
+      - name: C2 – C3
+        note: Statūs sniego šlaitai, vietomis fiksuotos virvės
+      - name: C3 – balnas – plynaukštė
+        note: Nusileidimas į balną, ilga ketera iki apie 6900 m
+      - name: Plynaukštė – viršūnė
+        note: Lėkšta, vėjuota, baltojo rūko sąlygomis sunku orientuotis
+
+route_topos:
+  - file: photos/topo-camps.png
+    caption: "Maršruto profilis ir stovyklos.\n(Schema: Eglė Kalnėnaitė)"
+
+route_conditions: >-
+  Liepos viduryje ledynas tarp C1 ir C2 buvo apsnigtas, tačiau daugelis plyšių jau atsivėrę;
+  pėdsakais ir žymėmis buvo pažymėtas saugiausias kelias. Šlaitas tarp C2 ir C3 buvo kietas, ryte
+  apledėjęs. Virš C3 ketera buvo pūsta vėjo, plynaukštėje – minkštas sniegas, kuriame teko minti pėdas.
+
+
+  Stačiausiose vietose tarp C2 ir C3 kabojo kelios fiksuotos virvės, kurias kasmet įrengia bazinių
+  stovyklų bendrovės. Daugiau įrangos maršrute nėra. C1 ir C2 – bendrovių stovyklos su palapinėmis,
+  C3 palapinę statėmės patys.
+
+acclimatisation: >-
+  Aklimatizavomės tame pačiame maršrute. Atvykę į bazinę stovyklą (3600 m), kitą dieną pakilome iki
+  maždaug 4300 m ir grįžome. Per pirmąją rotaciją tris naktis nakvojome C1 (4400 m), įkopėme į
+  Juchino viršūnę (5130 m), dvi naktis praleidome C2 (5300 m) ir užkopėme iki maždaug 5800 m, o tada
+  nusileidome į bazinę stovyklą. Po dviejų poilsio dienų išėjome į šturmą.
+
+tactics: >-
+  Ekspedicija buvo trijų žmonių, be gido. Taikėme principą „aukštyn dieną, žemyn naktį“: kiekvieną
+  kartą užkopę aukščiau, nakvoti grįždavome žemiau. Šturmui pasirinkome trijų dienų giedros langą,
+  kurį prognozavo ir bazinės stovyklos orų tarnyba, ir per palydovinį ryšio įrenginį gauta prognozė.
+  Iš C3 išėjome 03:30 ir iš anksto susitarėme grįžti, jei iki 14:00 nebūsime viršūnėje. Justina
+  apie 6400 m nusprendė grįžti į C3 dėl šąlančių kojų pirštų.
+
+team_gear:
+  - dvi palapinės (stovyklai C3)
+  - 2 dujinės viryklės ir dujų balionėliai
+  - 50 m dinaminė virvė ledynui
+  - 2 ledsriegiai, 2 sniego kabliai
+personal_gear:
+  - aukštuminiai batai ir katės
+  - ledkirtis, lazdos
+  - pūkinė striukė ir kumštinės pirštinės
+  - miegmaišis (komforto temperatūra −20 °C)
+  - ledynų įranga
+
+support: >-
+  Logistiką (pervežimą iš Ošo, bazinę stovyklą, maitinimą bazinėje stovykloje ir C1) užsakėme iš
+  vietinės bendrovės. Bagažą į C1 ir atgal nešė arkliai; aukščiau visus daiktus nešėme patys. C2
+  naudojomės bendrovės palapinėmis, C3 statėme savo. Gidų ir nešikų paslaugomis nesinaudojome.
+  Bazinėje stovykloje veikė gydytojas, ryšį su baze palaikėme racija, orų prognozes gaudavome per
+  palydovinį ryšio įrenginį.
+
+diary_intro: >-
+  Dienoraštį rašė Eglė. Laikai suapvalinti iki 5 minučių; dienų atstumai, aukščiai ir trukmė
+  pateikti dienų santraukoje.
+
+conditions: >-
+  Orai buvo gana pastovūs. Snigo du kartus: liepos 14 d. bazinėje stovykloje ir liepos 17 d. naktį C2.
+  „Skovorodkoje“ dieną buvo labai karšta, o C2 ir C3 naktimis temperatūra nukrisdavo iki −15 °C. Šturmo
+  dieną buvo giedra, tačiau keteroje pūtė stiprus vakarų vėjas: temperatūra viršūnėje buvo apie −22 °C,
+  o jutiminė temperatūra – apie −35 °C.
+
+recommendations: >-
+  Tarp C1 ir C2 ledynu reikia eiti susirišus, net jei pėdsakai gerai matomi: plyšiai po sniego tilteliais
+  atsiveria dienos metu. Per „Skovorodką“ geriausia praeiti anksti ryte, kol nekaršta ir sniegas kietas.
+
+
+  Ketera nuo balno iki viršūnės ilga, o plynaukštėje baltojo rūko sąlygomis lengva pasiklysti: verta
+  įsirašyti trasą į GPS įrenginį ir iš anksto nusistatyti grįžimo laiką. Šturmui reikia aukštuminių batų
+  ir šiltų kumštinių pirštinių – lengvesnių batų čia nepakanka.
+
+
+  C2 stovyklos vieta saugi ne visur: palapinę verta statyti bendrovių nurodytose vietose, toliau nuo
+  šiaurinės sienos lavinų kelio.
+
+base_camp: {altitude_m: 3600, arrival: 2026-07-06, departure: 2026-07-23}
+
+accommodation_intro: >-
+  Visos ekspedicijos metu gyvenome bazinėje stovykloje Achik-Tash slėnyje ir iš jos ėjome į kalnus.
+  Kur praleista kiekviena naktis, nurodyta dienų santraukos lentelėje (stulpelis „Nakvynė“).
+
+accommodation:
+  - {date: 2026-07-08, place: C1, kind: Palapinė, altitude_m: 4400}
+  - {date: 2026-07-09, place: C1, kind: Palapinė, altitude_m: 4400}
+  - {date: 2026-07-10, place: C1, kind: Palapinė, altitude_m: 4400}
+  - {date: 2026-07-11, place: C2, kind: Palapinė, altitude_m: 5300}
+  - {date: 2026-07-12, place: C2, kind: Palapinė, altitude_m: 5300}
+  - {date: 2026-07-16, place: C1, kind: Palapinė, altitude_m: 4400}
+  - {date: 2026-07-17, place: C2, kind: Palapinė, altitude_m: 5300}
+  - {date: 2026-07-18, place: C3, kind: Palapinė, altitude_m: 6100}
+  - {date: 2026-07-19, place: C3, kind: Palapinė, altitude_m: 6100}
+  - {date: 2026-07-20, place: C1, kind: Palapinė, altitude_m: 4400}
+
+camps:
+  - {name: BC (Achik-Tash), altitude_m: 3600, lat: 39.48049, lon: 72.91735, group: Lenino viršūnė,
+     note: Bendrovės stovykla su valgykla}
+  - {name: C1, altitude_m: 4400, lat: 39.40570, lon: 72.86602, group: Lenino viršūnė,
+     note: Ant morenos; bendrovės virtuvė}
+  - {name: C2, altitude_m: 5300, lat: 39.37081, lon: 72.84748, group: Lenino viršūnė,
+     note: Ledyne po šiaurine siena}
+  - {name: C3, altitude_m: 6100, lat: 39.36321, lon: 72.83305, group: Lenino viršūnė,
+     note: Prie Razdelnaja viršūnės; savo palapinės}
+
+days:
+  - date: 2026-07-04
+    title: Vilnius – Ošas
+    text: >-
+      Išskridome iš Vilniaus per Stambulą ir kitą rytą 05:40 atskridome į Ošą. Liepos 5 d. gavome
+      leidimus pasienio zonai, nusipirkome dujų balionėlių ir maisto aukštuminėms stovykloms.
+  - date: 2026-07-06
+    title: Ošas – bazinė stovykla
+    text: >-
+      Iš Ošo išvažiavome 07:00 ir per Sary-Tash apie 14:00 pasiekėme bazinę stovyklą Achik-Tash
+      slėnyje (3600 m). Po pietų įsikūrėme palapinėje ir anksti nuėjome miegoti.
+  - date: 2026-07-07
+    title: Aklimatizacinis išėjimas
+    high_point_m: 4300
+    text: >-
+      Šlaitu virš bazinės stovyklos pakilome iki maždaug 4300 m ir po pietų grįžome. GPS įrašo
+      nedarėme. Vakare visiems trims šiek tiek skaudėjo galvą.
+  - date: 2026-07-08
+    title: BC – Putešestvennikų perėja – C1
+    text: >-
+      Išėjome 07:30; daiktus į C1 nešė arkliai. Putešestvennikų perėją (4130 m) pasiekėme 11:10, o C1
+      (4400 m) – 13:40.
+  - date: 2026-07-09
+    title: Poilsio diena C1
+    text: >-
+      Ilsėjomės ir trumpai pasivaikščiojome morena. Justinai vakare skaudėjo galvą, tačiau iki ryto
+      praėjo.
+  - date: 2026-07-10
+    title: Juchino viršūnė
+    text: >-
+      Iš C1 išėjome 07:15 ir 10:20 užkopėme į **Juchino viršūnę** (5130 m). Nuo jos pirmą kartą
+      pamatėme visą maršrutą iki Lenino viršūnės. C1 grįžome 12:35.
+  - date: 2026-07-11
+    title: C1 – C2
+    text: >-
+      Iš C1 išėjome 06:45, susirišome ledyno pradžioje ir perėjome „Skovorodką“. Nuo 10 val. buvo labai
+      karšta, paskutinę valandą ėjome lėtai. C2 (5300 m) pasiekėme 13:20.
+  - date: 2026-07-12
+    title: Iki 5800 m ir atgal į C2
+    text: >-
+      08:00 išėjome šlaitu link C3, 11:15 pasiekėme maždaug 5800 m ir apsisukome. C2 grįžome 13:10.
+  - date: 2026-07-13
+    title: Nusileidimas į bazinę stovyklą
+    text: >-
+      Iš C2 išėjome 07:30, C1 pasiekėme 11:30, o bazinę stovyklą – 15:40.
+  - date: 2026-07-14
+    title: Poilsio dienos
+    text: >-
+      Liepos 14 d. visą dieną bazinėje stovykloje snigo. Ilsėjomės, prausėmės ir tikrinome orų
+      prognozes. Prognozė žadėjo giedrą liepos 18–20 d., todėl liepos 15 d. nusprendėme kitą rytą
+      išeiti į šturmą.
+  - date: 2026-07-16
+    title: BC – C1
+    text: >-
+      Išėjome 07:00, Putešestvennikų perėją pasiekėme 10:15, o C1 – 12:20.
+  - date: 2026-07-17
+    title: C1 – C2
+    text: >-
+      Iš C1 išėjome 06:30, šįkart anksčiau, kad „Skovorodką“ pereitume, kol nekaršta. C2 pasiekėme
+      12:10. Naktį prisnigo apie 10 cm.
+  - date: 2026-07-18
+    title: C2 – C3
+    text: >-
+      Iš C2 išėjome 07:30. Šlaitu į C3 kilome lėtai, ilsėdamiesi kas valandą. C3 (6100 m) pasiekėme
+      13:45, išsikasėme aikštelę ir pasistatėme palapinę. Vakare tirpdėme sniegą ir anksti atsigulėme.
+  - date: 2026-07-19
+    title: Lenino viršūnė
+    text: >-
+      Išėjome 03:30. Nuo C3 nusileidome į balną ir ketera kilome į plynaukštę. Apie 6400 m Justina
+      nusprendė grįžti į C3, nes jai šalo kojų pirštai; nuo ten iki stovyklos buvo matomas pėdsakas ir
+      kitos grupės, todėl ji grįžo viena ir C3 pasiekė apie 08:00.
+
+
+      Su Mindaugu plynaukšte ėjome lėtai, stipriame vėjuje. **Lenino viršūnę** (7134 m) pasiekėme
+      13:05, viršūnėje praleidome 25 minutes. C3 grįžome 18:10 labai pavargę; Justina jau buvo
+      pasiruošusi vandens.
+  - date: 2026-07-20
+    title: C3 – C1
+    text: >-
+      Iš C3 išėjome 08:30, pro C2 nusileidome į C1, kurią pasiekėme 15:30.
+  - date: 2026-07-21
+    title: C1 – bazinė stovykla
+    text: >-
+      Iš C1 išėjome 08:00, o bazinę stovyklą pasiekėme 12:15.
+  - date: 2026-07-23
+    title: Bazinė stovykla – Ošas – Vilnius
+    text: >-
+      Liepos 22 d. susikrovėme daiktus ir atsiskaitėme su bendrove. Kitą rytą 08:00 išvažiavome iš
+      bazinės stovyklos, 15:00 pasiekėme Ošą, o liepos 24 d. per Stambulą grįžome namo.
+
+map:
+  basemap: tiles
+  tile_source: topo
+  color_by: none
+
+photos:
+  - {file: photos/01-base-camp.jpg, caption: "Bazinė stovykla Achik-Tash slėnyje. (Eglė Kalnėnaitė, 2026-07-06)"}
+  - {file: photos/02-travellers-pass.jpg, caption: "Kylame į Putešestvennikų perėją. (Eglė Kalnėnaitė, 2026-07-08)"}
+  - {file: photos/03-camp-1.jpg, caption: "C1 stovykla ant morenos (4400 m). (Eglė Kalnėnaitė, 2026-07-08)"}
+  - {file: photos/04-yukhin-summit.jpg, caption: "Juchino viršūnėje (5130 m). (Mindaugas Vėjelis, 2026-07-10)"}
+  - {file: photos/05-glacier-to-camp-2.jpg, caption: "Susirišę einame ledynu per „Skovorodką“. (Eglė Kalnėnaitė, 2026-07-11)"}
+  - {file: photos/06-camp-2.jpg, caption: "C2 stovykla (5300 m). (Eglė Kalnėnaitė, 2026-07-12)"}
+  - {file: photos/07-camp-3-evening.jpg, caption: "Vakaras C3 stovykloje (6100 m). (Justina Aukštaitė, 2026-07-18)"}
+  - {file: photos/08-summit-ridge.jpg, caption: "Ketera virš balno šturmo rytą. (Eglė Kalnėnaitė, 2026-07-19)"}
+  - {file: photos/09-summit.jpg, caption: "Eglė ir Mindaugas Lenino viršūnėje. (Eglė Kalnėnaitė, 2026-07-19)"}
+  - {file: photos/10-descent-to-camp-1.jpg, caption: "Mindaugas leidžiasi į C1. (Eglė Kalnėnaitė, 2026-07-20)"}
