@@ -53,16 +53,19 @@ LEGS: list[tuple] = [
 
 
 def to_latlon(east: float, north: float) -> tuple[float, float]:
+    """Latitude and longitude of a point given in metres east and north of the sample's origin."""
     lat = LAT0 + north * SCALE / 111_320.0
     lon = LON0 + east * SCALE / (111_320.0 * math.cos(math.radians(LAT0)))
     return lat, lon
 
 
 def _t(stamp: str) -> dt.datetime:
+    """A sample timestamp 'MM-DD HH:MM' as a local datetime in 2025."""
     return dt.datetime.strptime(f"2025-{stamp}", "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
 
 
 def make_track(seed: int = 7):
+    """The sample's track points (time, lat, lon, ele) following ``LEGS``, with a little noise."""
     rng = np.random.default_rng(seed)
     pts: list[tuple[dt.datetime, float, float, float]] = []
     cur = None  # (time, east, north, ele)
@@ -73,6 +76,7 @@ def make_track(seed: int = 7):
             cur = (t1, *leg[2:])
             pts.append(cur)
             continue
+        assert cur is not None, "LEGS must begin with a start leg"
         t0, x0, y0, z0 = cur
         if kind == "stay":
             step = dt.timedelta(minutes=5 if (t1 - t0) > dt.timedelta(hours=1) else 1)
@@ -107,6 +111,7 @@ def make_track(seed: int = 7):
 
 
 def write_gpx(path: Path) -> None:
+    """Write the sample's track to ``path`` as GPX."""
     gpx = gpxpy.gpx.GPX()
     gpx.creator = "tripreports sample"
     trk = gpxpy.gpx.GPXTrack(name="Sample traverse")
@@ -120,15 +125,16 @@ def write_gpx(path: Path) -> None:
 
 
 PALETTES = {
-    "dawn":   dict(top=(46, 62, 112), hor=(255, 168, 110), sun=(255, 214, 160), haze=(236, 168, 150)),
-    "day":    dict(top=(58, 120, 196), hor=(190, 218, 240), sun=(255, 250, 235), haze=(190, 214, 238)),
-    "dusk":   dict(top=(40, 44, 92), hor=(250, 120, 84), sun=(255, 190, 120), haze=(206, 130, 140)),
-    "storm":  dict(top=(88, 96, 112), hor=(176, 184, 196), sun=(220, 224, 230), haze=(170, 178, 192)),
-    "cold":   dict(top=(70, 110, 170), hor=(220, 232, 244), sun=(255, 255, 255), haze=(206, 222, 240)),
+    "dawn":   {"top": (46, 62, 112), "hor": (255, 168, 110), "sun": (255, 214, 160), "haze": (236, 168, 150)},
+    "day":    {"top": (58, 120, 196), "hor": (190, 218, 240), "sun": (255, 250, 235), "haze": (190, 214, 238)},
+    "dusk":   {"top": (40, 44, 92), "hor": (250, 120, 84), "sun": (255, 190, 120), "haze": (206, 130, 140)},
+    "storm":  {"top": (88, 96, 112), "hor": (176, 184, 196), "sun": (220, 224, 230), "haze": (170, 178, 192)},
+    "cold":   {"top": (70, 110, 170), "hor": (220, 232, 244), "sun": (255, 255, 255), "haze": (206, 222, 240)},
 }
 
 
 def _noise(rng, n, octaves=6, rough=0.55, ridged=True):
+    """One-dimensional fractal noise in [0, 1] (ridged for mountain skylines)."""
     x = np.linspace(0, 1, n)
     out = np.zeros(n)
     amp, tot = 1.0, 0.0
@@ -143,6 +149,7 @@ def _noise(rng, n, octaves=6, rough=0.55, ridged=True):
 
 
 def landscape(w: int, h: int, palette: str, seed: int) -> Image.Image:
+    """A drawn mountain landscape (sky, layered ridges, snow) as a placeholder photo."""
     rng = np.random.default_rng(seed)
     p = {k: np.array(v, float) for k, v in PALETTES[palette].items()}
     yy, xx = np.mgrid[0:h, 0:w]
@@ -222,7 +229,8 @@ participants:
     bio: Uolų laipiotoja, antrasis sezonas aukštuose kalnuose.
 
 peaks:
-  - {name: Ledo smailė, elevation_m: 3987, lat: 46.53503, lon: 8.07321, grade: PD, grade_system: Alpine, ski_grade: 2.3 / E1, ski_grade_system: Toponeige}
+  - {name: Ledo smailė, elevation_m: 3987, lat: 46.53503, lon: 8.07321, grade: PD, grade_system: Alpine,
+     ski_grade: 2.3 / E1, ski_grade_system: Toponeige}
   - {name: Žaibo kupolas, elevation_m: 4105, lat: 46.53692, lon: 8.08731, grade: PD+, grade_system: Alpine}
   - {name: Audros ragas, elevation_m: 4168, lat: 46.54312, lon: 8.09905, grade: AD, grade_system: Alpine}
   - {name: Sidabro kalnas, elevation_m: 4010, lat: 46.55929, lon: 8.06773, grade: AD, grade_system: Alpine}
@@ -278,15 +286,12 @@ days:
   - date: 2025-08-10
     title: Slėnis – Alfos trobelė
     text: >-
-      Išėjome 09:00 iš slėnio kaimelio. Dienos duomenys: {distance}, apie {ascent} pakilimo per {hours}
+      Išėjome 09:00 iš slėnio kaimelio ir iki Alfos trobelės įveikėme {distance} su {ascent} pakilimo.
   - date: 2025-08-11
     title: Ledo grandinė
     text: >-
       Startavome 03:30. **Ledo smailė** pasiekta 08:10, **Žaibo kupolas** – 11:30, o Audros rage
-      akmenys buvo trapūs.
-
-
-      Dienos duomenys: {distance}, apie {ascent} pakilimo ir {descent} nusileidimo per {hours}
+      akmenys buvo trapūs. Iki Beta trobelės ėjome apie {hours}, aukščiausias dienos taškas – {max_alt}.
   - date: 2025-08-12
     title: Aušros viršūnė
     text: >-

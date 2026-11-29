@@ -23,10 +23,14 @@ Time = Annotated[str, StringConstraints(pattern=r"^\d{2}:\d{2}$")]
 
 
 class _Model(BaseModel):
+    """Base model: unknown fields are an error, so typos in the trip file are caught."""
+
     model_config = ConfigDict(extra="forbid")
 
 
 class Person(_Model):
+    """A participant."""
+
     name: str
     experience: list[str] = Field(
         default_factory=list, description="Notable previous ascents, one per entry."
@@ -41,6 +45,8 @@ class Person(_Model):
 
 
 class Peak(_Model):
+    """A summit reached on the trip."""
+
     name: str
     former_name: str | None = Field(None, description="Earlier name the peak is also known by.")
     elevation_m: float
@@ -60,6 +66,11 @@ class Peak(_Model):
                           "Shown beside the climbing grade.")
     ski_grade_system: str | None = Field(
         None, description="Ski grading system shown on its badge, e.g. Toponeige.")
+    ice_grade: str | None = Field(
+        None, description="Water-ice grade of the route, as the guidebook writes it, e.g. 'WI4'. Shown "
+                          "as a blue badge beside the climbing grade.")
+    ice_grade_system: str | None = Field(
+        None, description="Ice grading system shown on its badge (usually left out: 'WI4' says it).")
     climbers: list[str] | None = Field(
         None, description="Participants (their names as under participants) who reached this summit. "
                           "Leave it out when the whole team did. When some summit was not reached by "
@@ -71,12 +82,15 @@ class Section(_Model):
 
     name: str
     grade: str | None = None
+    ice_grade: str | None = Field(None, description="Water-ice grade of this section, e.g. 'WI4': a blue badge.")
     pitches: str | None = None
     leader: LText | None = None
     note: LText | None = None
 
 
 class RouteGroup(_Model):
+    """A route (or part of a trip) with its technical sections."""
+
     name: str
     grade: str | None = Field(None, description="Overall grade as the guidebook writes it, e.g. 'AD+'.")
     grade_system: str | None = Field(
@@ -85,11 +99,16 @@ class RouteGroup(_Model):
     ski_grade: str | None = Field(
         None, description="Ski mountaineering grade, e.g. '2.3 / E1'; a glacier-blue badge after the grade.")
     ski_grade_system: str | None = Field(None, description="Ski grading system on its badge, e.g. Toponeige.")
+    ice_grade: str | None = Field(
+        None, description="Water-ice grade, e.g. 'WI4'; a blue badge after the grade (like a ski grade).")
+    ice_grade_system: str | None = Field(None, description="Ice grading system on its badge (usually left out).")
     note: LText | None = Field(None, description="Extra route facts shown beside the grade, e.g. '700 m'.")
     sections: list[Section] = Field(default_factory=list)
 
 
 class Accommodation(_Model):
+    """Where one night was spent."""
+
     date: dt.date
     place: str
     kind: LText | None = Field(None, description="Hut, bivouac, tent, ...")
@@ -118,6 +137,8 @@ class Break(_Model):
 
 
 class Day(_Model):
+    """One diary day."""
+
     date: dt.date
     title: LText
     text: LText = Field(description="Diary text. Blank line = new paragraph; **bold**, *italic*.")
@@ -127,8 +148,11 @@ class Day(_Model):
 
 
 class BaseCamp(_Model):
-    """The base camp of a high-altitude expedition. Adds the expedition altitude chart: every day from
-    arrival to departure with its lowest and highest point and the altitude slept at."""
+    """The base camp of a high-altitude expedition.
+
+    Adds the expedition altitude chart: every day from arrival to departure with its lowest and highest
+    point and the altitude slept at.
+    """
 
     altitude_m: float
     arrival: dt.date
@@ -136,14 +160,17 @@ class BaseCamp(_Model):
 
     @model_validator(mode="after")
     def _check(self) -> BaseCamp:
+        """Departure must not be before arrival."""
         if self.departure < self.arrival:
             raise ValueError("base_camp: departure is before arrival")
         return self
 
 
 class TrackFile(_Model):
-    """One GPX file of a trip with several. Each file gets its own route map and elevation profile,
-    unless ``figures`` is false."""
+    """One GPX file of a trip with several.
+
+    Each file gets its own route map and elevation profile, unless ``figures`` is false.
+    """
 
     file: str = Field(description="Path relative to the trip folder.")
     name: LText | None = Field(None, description="Heading above this track's map and profile, e.g. the peak.")
@@ -153,6 +180,8 @@ class TrackFile(_Model):
 
 
 class Photo(_Model):
+    """A photo for the photo pages."""
+
     file: str = Field(description="Path relative to the trip folder.")
     caption: LText
     size: Literal["full", "half"] = Field(
@@ -185,10 +214,12 @@ class Calibration(_Model):
 
 
 class MapDetail(_Model):
-    """A second, zoomed-in map under the route map and profile: the same track over a smaller window,
-    to show the important part (a traverse, the couloirs) that is too small on the whole-route map.
-    Give the window either as an altitude (``above_m``: the part of the track above it) or as
-    ``bounds``."""
+    """A second, zoomed-in map under the route map and profile.
+
+    The same track over a smaller window, to show the important part (a traverse, the couloirs) that is
+    too small on the whole-route map. Give the window either as an altitude (``above_m``: the part of the
+    track above it) or as ``bounds``.
+    """
 
     above_m: float | None = Field(None, description="Zoom on the part of the track above this altitude, m.")
     bounds: list[float] | None = Field(
@@ -199,19 +230,24 @@ class MapDetail(_Model):
 
     @model_validator(mode="after")
     def _one_window(self):
+        """Exactly one of ``above_m`` and ``bounds`` must be given."""
         if (self.above_m is None) == (self.bounds is None):
             raise ValueError("map.detail: give exactly one of above_m or bounds")
         return self
 
 
 class MapOverview(_Model):
-    """Map and elevation profile of the whole outing (every GPX file together), placed before the
-    figures of the individual tracks. Needs several GPX files."""
+    """Map and elevation profile of the whole outing (every GPX file together).
+
+    Placed before the figures of the individual tracks. Needs several GPX files.
+    """
 
     name: LText | None = Field(None, description="Heading above the overview map and profile.")
 
 
 class MapSettings(_Model):
+    """How the route map is drawn."""
+
     basemap: Literal["plain", "tiles"] = Field(
         "plain",
         description="'tiles' puts a real map under the route: tiles are downloaded on the first build "
@@ -229,14 +265,19 @@ class MapSettings(_Model):
 
 CoverStat = Literal["highest_point", "ascent", "descent", "distance", "peaks", "days", "net_time",
                     "vertical_range"]
+DEFAULT_COVER_STATS: tuple[CoverStat, ...] = ("highest_point", "ascent", "distance", "peaks", "days")
 
 
 class Cover(_Model):
+    """The title page's photo and the small line above the title."""
+
     image: str = Field(description="Path relative to the trip folder.")
     kicker: LText | None = Field(None, description="Small line above the title.")
 
 
 class Trip(_Model):
+    """A trip file: the whole content of one report."""
+
     schema_version: Literal[1] = 1
     languages: list[str] = Field(["lt"], description="Languages the content is written in.")
     title: LText
@@ -265,6 +306,11 @@ class Trip(_Model):
                           "grade. A glacier-blue pill on the title page, and written after the grade in the "
                           "general information.")
     ski_grade_system: str | None = Field(None, description="Ski grading system on its pill (default 'Toponeige').")
+    ice_grade: str | None = Field(
+        None, description="Overall water-ice grade of the trip, e.g. 'WI4': the hardest ice pitch. A blue pill "
+                          "on the title page (like a ski grade), and written after the grade in the general "
+                          "information.")
+    ice_grade_system: str | None = Field(None, description="Ice grading system on its pill (usually left out).")
     participants: list[Person] = Field(default_factory=list)
     peaks: list[Peak] = Field(default_factory=list)
     route_description: LText | None = Field(
@@ -318,24 +364,27 @@ class Trip(_Model):
         default_factory=list, description="Guidebooks and other sources, shown in the general information.")
     calibration: Calibration | None = None
     cover_stats: list[CoverStat] = Field(
-        default_factory=lambda: ["highest_point", "ascent", "distance", "peaks", "days"],
+        default_factory=lambda: list(DEFAULT_COVER_STATS),
         min_length=2, max_length=5,
         description="Headline numbers on the title page, in order. The first one is set in the accent colour.",
     )
     acclimatisation_chart: bool = Field(
         False, description="Add the climb-high-sleep-low chart (needs three or more days)."
     )
-    show_contents: bool = Field(False, description="Add a table of contents after the title page (off by default: reports are short).")
+    show_contents: bool = Field(
+        False, description="Add a table of contents after the title page (off by default: reports are short).")
     gpx_note: bool = Field(
         True, description="Add the standard note under the daily summary that its figures come from the "
                           "recorded GPS track and carry the usual GPS errors (the highest point in the table "
                           "need not match the highest summit).")
 
     def gpx_files(self) -> list[TrackFile]:
+        """The trip's GPX files as a list, also when one file is given as a plain path."""
         return [TrackFile(file=self.gpx)] if isinstance(self.gpx, str) else list(self.gpx)
 
     @model_validator(mode="after")
     def _check(self) -> Trip:
+        """Checks across fields: dates in order, GPX files given, peak positions and climbers valid."""
         if isinstance(self.gpx, list) and not self.gpx:
             raise ValueError("gpx: give at least one file")
         if self.end_date < self.start_date:
@@ -361,6 +410,7 @@ def load_trip(trip_dir: str | Path) -> tuple[Trip, Path]:
 
 
 def json_schema() -> dict:
+    """The JSON Schema of the trip file."""
     return Trip.model_json_schema()
 
 

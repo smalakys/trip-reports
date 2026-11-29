@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=../../schema/trip.schema.json
+# EXAMPLE (uolinė klasė). A fictional ascent of a real route: the team, the diary, the times and the
+# pictures are invented; the GPS track is synthetic (an OSM path to the hut, hand-placed points on the
+# ridge, with GPS-like noise). Pitch lengths and grades in the topo are drawn for this example, not taken
+# from a guidebook: check a current guidebook before you rely on them. The pictures in photos/ are drawn.
+schema_version: 1
+languages: [lt]
+
+title: Piz Badile
+subtitle: Šiaurinė ketera
+cover:
+  image: photos/cover.jpg
+  kicker: Įkopimo ataskaita
+
+start_date: 2026-07-24
+end_date: 2026-07-26
+timezone: Europe/Zurich
+region: Bregaglia
+country: Šveicarija ir Italija
+kind: Uolinė klasė
+grade: IV+
+grade_system: UIAA
+
+participants:
+  - name: Karolis Bražys
+    reporter: true
+    contact: karolis.brazys@example.com
+    experience:
+      - Spigolo Giallo (Cima Piccola di Lavaredo)
+      - Dent du Géant (4 013 m)
+      - Biancograt, Piz Bernina (4 049 m)
+  - name: Ugnė Skardytė
+    experience:
+      - Comici maršrutas (Cima Grande di Lavaredo)
+      - Grand Capucin (3 838 m)
+      - daugiavirviai maršrutai Paklenicoje
+
+peaks:
+  - {name: Piz Badile, elevation_m: 3308, lat: 46.29476, lon: 9.58784, grade: IV+, grade_system: UIAA}
+
+route_description: >-
+  Šiaurinė Piz Badile ketera (vok. Nordkante) – ilga ir elegantiška granito ketera Šveicarijos ir
+  Italijos pasienyje, kylanti iš Bondasca slėnio tiesiai į viršūnę (3308 m). Maršrutas ilgas, apie
+  800 m aukščio ir daugiau kaip 1000 m keteros, tačiau techniškai nesudėtingas: daugiausia III–IV
+  sudėtingumo plokštės ir plyšiai, tik kelios virvės IV+. Uola tvirta, keteros briauna aiški, todėl
+  kelią rasti lengva.
+
+
+  Į maršrutą einama iš Capanna Sasc Furä (1904 m), nusileidžiama ta pačia ketera nusileidimais virve
+  arba per viršūnę į Italijos pusę, į Rifugio Gianetti. Mes leidomės virve ta pačia ketera, kad
+  grįžtume prie daiktų trobelėje.
+
+
+  Keterą 1923 m. pirmieji perėjo Alfred Zürcher su gidu Walter Risch. Šalia esanti šiaurės rytinė
+  siena, kurią 1937 m. pirmieji įveikė Riccardo Cassin su draugais, laikoma viena iš šešių didžiųjų
+  Alpių šiaurinių sienų.
+
+routes:
+  - name: Šiaurinė ketera (Nordkante)
+    grade: IV+
+    grade_system: UIAA
+    note: 14 virvių; mums 6:40 į viršų, 4:55 žemyn
+    sections:
+      - name: Capanna Sasc Furä – įlipimas
+        note: Takeliu ir morena, apie 1:55
+      - name: Apatinės plokštės
+        grade: IV
+        pitches: 1–4
+        leader: Ugnė
+        note: Plokštės ir plyšiai keteros kairėje pusėje
+      - name: Vidurinė dalis
+        grade: IV+
+        pitches: 5–8
+        leader: Karolis
+        note: Sunkiausios virvės, stati plokštė su plyšiu
+      - name: Keteros briauna
+        grade: III+
+        pitches: 9–11
+        leader: Ugnė
+        note: Dvi virves ėjome kartu susirišę
+      - name: Viršutinė ketera
+        grade: III
+        pitches: 12–14
+        leader: Karolis
+        note: Lengvėjanti ketera iki viršūnės
+      - name: Nusileidimas ta pačia ketera
+        note: 19 nusileidimų virve nuo įrengtų stočių
+
+route_topos:
+  - file: photos/topo-nordkante.png
+    size: full
+    caption: "Šiaurinės keteros schema UIAA simboliais: virvės, sudėtingumas ir stotys.\n(Schema: Karolis Bražys)"
+
+route_conditions: >-
+  Liepos pabaigoje ketera buvo visiškai sausa, sniego nebuvo net viršūnėje. Žemiau įlipimo taku
+  tekėjo upeliai, o morenoje teko pereiti kelis birius šlaitus.
+
+
+  Ketera nėra įrengta saugos taškais: kopiant saugojomės savo įranga, tik vietomis radome senų kablių.
+  Nusileidimui virve keteroje įrengtos stotys su įgręžtais saugos taškais ir grandinėmis; visos buvo
+  geros būklės.
+
+tactics: >-
+  Kopėme dviese, keisdamiesi pirmaisiais kas kelias virves. Kad išvengtume popietinių perkūnijų,
+  iš trobelės išėjome 04:30, o įlipimą pasiekėme vos prašvitus. Iš anksto nusprendėme, kad jei iki
+  13:30 nebūsime viršūnėje, leisimės virve nuo tos vietos, kur būsime. Lengvesnes keteros dalis
+  ėjome kartu susirišę. Nakvojome Capanna Sasc Furä prieš ir po įkopimo, todėl kuprinės buvo lengvos.
+
+team_gear:
+  - dvi 50 m pusinės virvės
+  - mechaniniai kaiščiai nuo 0,3 iki 2
+  - kaiščių rinkinys
+  - 10 atotampų ir 4 ilgos kilpos
+personal_gear:
+  - laipiojimo bateliai ir lengvi batai priėjimui
+  - apraišai, šalmas
+  - saugojimo ir nusileidimo įranga, čiuptukinė virvelė
+  - galvos žibintuvėlis
+
+accommodation:
+  - {date: 2026-07-24, place: Capanna Sasc Furä, kind: Trobelė, altitude_m: 1904}
+  - {date: 2026-07-25, place: Capanna Sasc Furä, kind: Trobelė, altitude_m: 1904}
+
+support: >-
+  Nakvojome prižiūrimoje Capanna Sasc Furä trobelėje, kurioje gavome vakarienę ir pusryčius. Kita
+  pagalba iš šalies nesinaudojome.
+
+conditions: >-
+  Visas tris dienas buvo saulėta ir šilta. Įkopimo dieną nuo 14 val. virš Italijos pusės kaupėsi
+  debesys, tačiau perkūnijos nebuvo. Keteroje ryte pūtė silpnas šiaurės vėjas, dieną buvo apie +8 °C.
+
+days:
+  - date: 2026-07-24
+    title: Laret – Capanna Sasc Furä
+    text: >-
+      Automobilį palikome Laret aikštelėje ir 15:40 išėjome į trobelę. Takas kilo stačiai mišku, ir
+      Capanna Sasc Furä (1904 m) pasiekėme 17:30. Vakare iš trobelės apžiūrėjome takelį link įlipimo.
+  - date: 2026-07-25
+    title: Šiaurinė ketera ir Piz Badile
+    text: >-
+      Iš trobelės išėjome 04:30 ir takeliu bei morena 06:25 pasiekėme įlipimą (apie 2520 m). Pirmąsias
+      keturias virves lipo Ugnė: plokštės ir plyšiai keteros kairėje pusėje buvo šalti, tačiau sausi.
+      Vidurinę, sunkiausią dalį (IV+) lipau aš; čia užtrukome ilgiausiai. Nuo devintos virvės ketera
+      tapo lengvesnė, dvi virves ėjome kartu susirišę, ir **Piz Badile** viršūnę (3308 m) pasiekėme
+      13:05.
+
+
+      Viršūnėje pailsėjome pusvalandį ir 13:40 pradėjome leistis. Nusileidome virve ta pačia ketera:
+      19 nusileidimų nuo įrengtų stočių užtruko beveik penkias valandas, du kartus užstrigo virvė.
+      Įlipimą pasiekėme 18:35, o trobelę – 20:05.
+  - date: 2026-07-26
+    title: Capanna Sasc Furä – Laret
+    text: >-
+      Po pusryčių 08:20 išėjome iš trobelės ir 09:45 grįžome prie automobilio Laret.
+
+recommendations: >-
+  Maršrutas ilgas, todėl verta išeiti anksti ir iš anksto nusistatyti grįžimo laiką. Nusileidimas virve
+  ta pačia ketera užtrunka ilgai, o virvės dažnai užstringa už briaunų: patogiau leistis su dviem
+  pusinėmis virvėmis ir prieš kiekvieną nusileidimą pagalvoti, kur jas traukti.
+
+
+  Didesnių mechaninių kaiščių nereikia; pakanka vidutinio rinkinio ir kelių kaiščių. Po 2017 m.
+  Pizzo Cengalo nuošliaužos takai Bondasca slėnyje kartais uždaromi: prieš kelionę verta
+  pasitikrinti, ar takas į Capanna Sasc Furä atviras.
+
+gpx: track.gpx
+map:
+  basemap: tiles
+  tile_source: topo
+
+photos:
+  - {file: photos/01-sasc-fura.jpg, caption: "Capanna Sasc Furä trobelė. (Karolis Bražys, 2026-07-24)"}
+  - {file: photos/02-approach-at-dawn.jpg, caption: "Einame link įlipimo prašvitus. (Karolis Bražys, 2026-07-25)"}
+  - {file: photos/03-first-pitches.jpg, caption: "Ugnė pirmosiose virvėse. (Karolis Bražys, 2026-07-25)"}
+  - {file: photos/04-slab.jpg, caption: "Stati plokštė vidurinėje keteros dalyje. (Ugnė Skardytė, 2026-07-25)"}
+  - {file: photos/05-ridge-crest.jpg, caption: "Keteros briauna virš devintos virvės. (Karolis Bražys, 2026-07-25)"}
+  - {file: photos/06-summit.jpg, caption: "Piz Badile viršūnėje. (Karolis Bražys, 2026-07-25)"}
+  - {file: photos/07-abseils.jpg, caption: "Nusileidimas virve šiaurine ketera vakare. (Karolis Bražys, 2026-07-25)"}

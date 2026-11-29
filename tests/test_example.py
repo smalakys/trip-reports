@@ -61,9 +61,12 @@ def test_nights_and_stops_are_detected_and_named(built, sample_dir):
 
 
 def test_diary_numbers_come_from_the_track(built):
-    text = _text(built["lt"].pdf)
-    assert "{distance}" not in text and "{ascent}" not in text
-    assert "Dienos duomenys:" in text
+    """Placeholders in a day's text are filled with that day's figures from the track."""
+    text = " ".join(_text(built["lt"].pdf).split())
+    assert "{" not in text
+    day1 = built["lt"].analysis.days[0]
+    assert f"įveikėme {day1.distance_m / 1000:.1f}".replace(".", ",") in text
+    assert "aukščiausias dienos taškas – 4 1" in text      # {max_alt} of day two, formatted in metres
 
 
 def test_calibration_scales_every_day(trip_copy):
@@ -332,9 +335,8 @@ def test_peak_grades_in_general_info_and_summit_times(trip_copy):
 
 
 def test_summit_times_name_climbers_only_when_not_everyone_reached_every_summit(trip_copy):
-    import yaml
-
     import pydantic
+    import yaml
 
     from tripreports.build import build_report
 
@@ -366,9 +368,9 @@ def test_summit_times_name_climbers_only_when_not_everyone_reached_every_summit(
 
 
 def test_gpx_note_under_daily_summary(trip_copy):
-    from tripreports.build import build_report
-
     import json
+
+    from tripreports.build import build_report
 
     res = build_report(trip_copy, lang="lt", out=trip_copy / "r.pdf")
     text = " ".join(_text(res.pdf).split())
@@ -390,8 +392,9 @@ def test_climb_record_and_section_order(built):
     assert "Maršruto pavadinimas Aušros grandinė" in text
     assert "Šaltiniai Fictional Alpine Club" in text          # a row of the record, not a section
     body = text[text.index("Maršruto informacija"):]
-    order = ["Bendrieji duomenys", "Maršruto aprašymas", "Atskirų techninių atkarpų aprašymas", "Maršruto būklė ir įranga maršrute",
-             "Pasiruošimas ir logistika", "Taktika", "Įranga", "Komandinė įranga", "Asmeninė įranga",
+    order = ["Bendrieji duomenys", "Maršruto aprašymas", "Atskirų techninių atkarpų aprašymas",
+             "Maršruto būklė ir įranga maršrute", "Pasiruošimas ir logistika", "Taktika", "Įranga",
+             "Komandinė įranga", "Asmeninė įranga",
              "Nakvynės", "Pagalba iš šalies", "Įkopimo eiga", "Meteorologinės sąlygos", "Įkopimo duomenys",
              "Viršūnių pasiekimo laikai", "Dienų santrauka", "Maršruto schema ir aukščio profilis",
              "Pastabos ir rekomendacijos", "Nuotraukos"]
@@ -421,6 +424,7 @@ def test_kind_note_in_general_info_only(trip_copy):
 
 def test_web_copy_is_smaller_and_keeps_the_text(built):
     import pytest
+
     from tripreports.compress import ghostscript
 
     if ghostscript() is None:
@@ -449,7 +453,7 @@ def test_detail_map_zooms_in_on_part_of_the_track(trip_copy):
     res = build_report(trip_copy, lang="lt", out=trip_copy / "r.pdf")
     assert (res.build_dir / "assets" / "route-map-detail.svg").exists()
     assert "Perėja iš arti" in _text(res.pdf)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="never rises above"):
         plots.detail_view(track, above_m=9000)
 
 
@@ -478,3 +482,61 @@ def test_route_topos_go_under_the_route_sections_table(trip_copy):
                 and b["columns"][0]["header"] == "Atkarpa")
     assert kinds[table + 1] == "topos"
     assert "Schemos parašas" in _text(res.pdf)
+
+
+def test_ice_grades_get_the_blue_pill_and_join_the_grade_text(trip_copy):
+    import yaml
+
+    from tripreports.build import build_report
+
+    data = yaml.safe_load((trip_copy / "trip.yaml").read_text(encoding="utf-8"))
+    data["peaks"][0].update(grade="D", ice_grade="WI4")
+    data["routes"][0]["ice_grade"] = "WI4"
+    data["routes"][0]["sections"][0]["ice_grade"] = "WI3"
+    edit_trip(trip_copy, peaks=data["peaks"], routes=data["routes"], grade="D", ice_grade="WI4")
+    res = build_report(trip_copy, lang="lt", out=trip_copy / "r.pdf")
+    text = " ".join(_text(res.pdf).split())
+    assert "Sudėtingumas D, WI4" in text
+    assert f"{data['peaks'][0]['name']} (3 987 m) – D, WI4" in text
+    assert "Ledas" in text          # the summit table gets an ice column
+    doc = json.loads((res.build_dir / "data.json").read_text(encoding="utf-8"))
+    pills = [bd for b in doc["blocks"] if b["type"] == "table" for row in b["rows"] for cell in row
+             if isinstance(cell, dict) for bd in ([cell["badge"]] if "badge" in cell else cell.get("badges", []))]
+    assert {"grade": "WI3", "system": "", "key": False, "ski": True} in pills      # blue, like a ski grade
+    assert any(p["grade"] == "WI4" and p["ski"] for p in doc["cover"]["badges"])
+
+
+def test_every_committed_example_builds_offline(tmp_path, monkeypatch):
+    """The example reports in examples/ (one per class) build from their cached map tiles, without warnings."""
+    from pathlib import Path
+
+    from tripreports import basemap
+    from tripreports.build import build_report
+
+    def no_network(*args, **kwargs):
+        raise AssertionError("an example tried to download map tiles: commit its basemap cache")
+
+    monkeypatch.setattr(basemap, "_fetch", no_network)
+    examples = sorted(p.parent for p in (Path(__file__).parent.parent / "examples").glob("*/trip.yaml"))
+    assert len(examples) >= 5
+    for ex in examples:
+        res = build_report(ex, lang="lt", out=tmp_path / f"{ex.name}.pdf", web=False)
+        assert res.pdf.exists() and not res.warnings, (ex.name, res.warnings)
+
+
+def test_the_command_line_from_a_new_folder_to_a_pdf(tmp_path, capsys):
+    """init, sample, validate, schema and build as a user runs them."""
+    from tripreports.cli import main
+
+    assert main(["init", str(tmp_path / "new")]) == 0
+    assert (tmp_path / "new" / "trip.yaml").exists() and (tmp_path / "new" / "photos").is_dir()
+    assert main(["init", str(tmp_path / "new")]) == 1                  # never overwrites a trip
+    trip = tmp_path / "sample"
+    assert main(["sample", str(trip)]) == 0
+    assert main(["validate", str(trip)]) == 0
+    assert main(["schema", "--out", str(tmp_path / "schema.json")]) == 0
+    assert json.loads((tmp_path / "schema.json").read_text(encoding="utf-8"))["title"] == "Trip"
+    assert main(["build", str(trip), "--lang", "lt", "--no-web", "--png", str(tmp_path / "pages"), "--ppi", "20"]) == 0
+    assert (trip / "out" / "report-lt.pdf").exists() and any((tmp_path / "pages").glob("*.png"))
+    out = capsys.readouterr().out
+    assert "ok:" in out and "wrote" in out

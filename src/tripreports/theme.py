@@ -21,6 +21,7 @@ PT_PER_PX = 0.75
 
 
 def _merge(base: dict, over: dict) -> dict:
+    """``base`` updated with ``over``, merging nested tables instead of replacing them."""
     out = dict(base)
     for key, value in over.items():
         if isinstance(value, dict) and isinstance(out.get(key), dict):
@@ -39,6 +40,7 @@ def px_to_pt(value: str | int | float) -> float:
 
 
 def _resolve_colors(color: dict, mode: str) -> dict[str, str]:
+    """The colour tokens of ``mode`` with every alias ('{token}') followed to a value."""
     raw: dict[str, str] = {}
     themes = [t["id"] for t in color["themes"]]
     if mode not in themes:
@@ -60,6 +62,7 @@ def _resolve_colors(color: dict, mode: str) -> dict[str, str]:
 
 
 def _first_family(css: str) -> str:
+    """The first family name of a CSS font-family list."""
     return css.split(",")[0].strip().strip('"')
 
 
@@ -101,5 +104,6 @@ def load_theme(path: str | Path | None = None, mode: str | None = None) -> dict:
 
 
 def text_width_mm(theme: dict) -> float:
+    """Width of the text column in millimetres."""
     page = theme["page"]
     return page["width_mm"] - page["margin_left_mm"] - page["margin_right_mm"]

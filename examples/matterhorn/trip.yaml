@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=../../schema/trip.schema.json
+# EXAMPLE (techninė klasė). A fictional ascent of a real route: the team, the diary, the times and the
+# pictures are invented; the GPS track is synthetic (OSM paths and hand-placed points on the ridge, with
+# GPS-like noise). Route facts are given as they are commonly described: check a current guidebook
+# before you rely on them. The pictures in photos/ are drawn, not photographed.
+schema_version: 1
+languages: [lt]
+
+title: Matterhorn
+subtitle: Šiaurės rytinė Hörnli ketera
+cover:
+  image: photos/cover.jpg
+  kicker: Įkopimo ataskaita
+
+start_date: 2026-08-10
+end_date: 2026-08-12
+timezone: Europe/Zurich
+region: Penininės Alpės, Zermatt
+country: Šveicarija
+kind: Techninė klasė
+grade: AD, III
+
+participants:
+  - name: Rasa Pakalnytė
+    reporter: true
+    contact: rasa.pakalnyte@example.com
+    experience:
+      - Mont Blanc (4 806 m)
+      - Weissmies (4 017 m)
+      - Gran Paradiso (4 061 m)
+      - Kazbek (5 054 m)
+  - name: Gabija Uolytė
+    experience:
+      - Allalinhorn (4 027 m)
+      - Weissmies (4 017 m)
+      - Elbrusas (5 642 m)
+      - Tatrų karūna
+
+peaks:
+  - {name: Matterhorn, elevation_m: 4478, lat: 45.97643, lon: 7.65860, grade: "AD, III", grade_system: Alpine}
+
+route_description: >-
+  Hörnli ketera – normalus ir dažniausiai kopiamas maršrutas į Matterhorn iš Šveicarijos pusės. Ketera
+  kyla į pietvakarius nuo Hörnlihütte trobelės (3260 m) iki viršūnės (4478 m): apie 1200 m aukščio
+  skirtumo uolomis, didžiąja dalimi II–III sudėtingumo. Apatinėje dalyje maršrutas eina daugiausia rytine
+  keteros puse, ties avarine būdele Solvay (4003 m) grįžta ant keteros, o nuo peties (Schulter, apie
+  4200 m) iki viršūnės kabo storos fiksuotos virvės. Viršutinė dalis dažnai apsnigta ar apledėjusi, todėl
+  joje einama su katėmis.
+
+
+  Maršruto idėja paprasta, tačiau jis ilgas ir orientuotis jame sunku: tamsoje lengva nuklysti nuo
+  kelio į birias uolas. Nusileidžiama tuo pačiu keliu, ir nusileidimas užtrunka beveik tiek pat, kiek
+  kopimas. Į viršūnę ir atgal į trobelę kopėme per vieną dieną, nakvodami Hörnlihütte prieš ir po
+  įkopimo.
+
+
+  Matterhorn pirmieji 1865 m. liepos 14 d. šia ketera užkopė Edward Whymper, Charles Hudson, Lord
+  Francis Douglas, Douglas Hadow ir gidai Michel Croz bei Peter Taugwalder su sūnumi. Leidžiantis
+  Hadow paslydo ir nutempė Croz, Hudson ir Douglas: visi keturi žuvo, nes nutrūko juos su likusiais
+  jungusi virvė. Hörnlihütte trobelė atnaujinta 2015 m., minint 150-ąsias pirmojo įkopimo metines.
+
+routes:
+  - name: Hörnli ketera
+    grade: AD, III
+    grade_system: Alpine
+    note: 1200 m nuo trobelės; mums 5:25 į viršų, 5:35 žemyn
+    sections:
+      - name: Zermatt – Schwarzsee – Hörnlihütte
+        note: Takas, apie 1650 m pakilimo
+      - name: Hörnlihütte – Solvay
+        grade: II–III
+        note: Fiksuotos virvės prie pat trobelės, toliau rytine keteros puse
+      - name: Solvay – Schulter
+        grade: III
+        note: Statesnės uolos, vėl ant keteros
+      - name: Schulter – viršūnė
+        grade: III
+        note: Fiksuotos virvės; sniegas ir ledas, katės
+      - name: Nusileidimas tuo pačiu keliu
+        note: Trys nusileidimai virve, kitur nulipome
+
+route_topos:
+  - file: photos/topo-hornli.png
+    caption: "Hörnli ketera: maršrutas ir pagrindiniai taškai.\n(Schema: Rasa Pakalnytė)"
+
+route_conditions: >-
+  Rugpjūčio viduryje ketera iki Solvay buvo sausa. Virš peties uolos buvo apsnigtos, o ryte – ir
+  apledėjusios, todėl nuo Schulter iki viršūnės ir atgal ėjome su katėmis. Dieną sniegas suminkštėjo, o
+  žemiau Solvay iš viršuje kopiančių grupių kelis kartus krito akmenys.
+
+
+  Maršrute daug įrangos: fiksuotos virvės prie pat trobelės ir nuo peties iki viršūnės, keteroje –
+  daug stacionarių saugos taškų (geležiniai strypai), prie kurių galima susisaugoti ar nusileisti
+  virve. Avarinė būdelė Solvay (4003 m) skirta tik nelaimės atvejams.
+
+acclimatisation: >-
+  Savaitę prieš kopimą aklimatizavomės Saas slėnyje: nakvojome Weissmieshütte (2726 m) ir normaliu
+  maršrutu įkopėme į Weissmies (4017 m). Hörnlihütte trobelėje (3260 m) praleidome dar vieną naktį prieš
+  įkopimą.
+
+tactics: >-
+  Kopėme dviese, susirišusios viena virve. Pirmą dieną iš Zermatt į Hörnlihütte ėjome pėsčiomis, kad
+  aklimatizuotumės, ir dar šviesoje apžiūrėjome maršruto pradžią virš trobelės. Antrą dieną išėjome
+  04:20, kai iš trobelės jau buvo išėjusios gidų vedamos grupės, kopėme kuo lengvesnės ir iš anksto
+  nusprendėme grįžti, jei iki 10:30 nepasieksime viršūnės. Daugumą atkarpų ėjome kartu susirišusios,
+  stotis rengdami tik stačiausiose vietose ir leidžiantis. Trečią dieną nusileidome į Zermatt.
+
+team_gear:
+  - 50 m viengubė virvė
+  - 6 kilpos ir 4 atotampos
+  - 2 maži mechaniniai kaiščiai (nenaudojome)
+personal_gear:
+  - katės ir lengvas ledkirtis
+  - apraišai, šalmas
+  - saugojimo ir nusileidimo įranga
+  - galvos žibintuvėlis
+
+accommodation:
+  - {date: 2026-08-10, place: Hörnlihütte, kind: Trobelė, altitude_m: 3260}
+  - {date: 2026-08-11, place: Hörnlihütte, kind: Trobelė, altitude_m: 3260}
+
+support: >-
+  Nakvojome prižiūrimoje Hörnlihütte trobelėje, kurioje gavome vakarienę ir pusryčius; vietas
+  užsisakėme iš anksto. Gidų paslaugomis nesinaudojome. Į Zermatt atvažiavome traukiniu iš Täsch, nes
+  automobiliais į kaimą važiuoti negalima.
+
+conditions: >-
+  Visas tris dienas buvo giedra. Įkopimo rytą trobelėje buvo apie −2 °C, virš peties pūtė stiprus
+  šiaurės vakarų vėjas, o viršūnėje jutiminė temperatūra buvo apie −15 °C. Po pietų aplink viršūnę
+  susidarė debesys, tačiau kritulių nebuvo.
+
+days:
+  - date: 2026-08-10
+    title: Zermatt – Schwarzsee – Hörnlihütte
+    text: >-
+      Iš Zermatt (1608 m) išėjome 09:10 ir taku pakilome iki Schwarzsee (2588 m), kur 12:35
+      sustojome papietauti. Toliau takas kilo Hörnli keteros papėde ir apie 15:25 pasiekėme
+      **Hörnlihütte** (3260 m).
+
+
+      Po pietų nuėjome prie fiksuotų virvių virš trobelės ir apžiūrėjome, kur maršrutas pasuka į rytinę
+      keteros pusę. Tai labai pasiteisino: kitą rytą tamsoje šią vietą radome be klaidžiojimo.
+  - date: 2026-08-11
+    title: Matterhorn
+    text: >-
+      Pusryčiai buvo 03:50, o išėjome 04:20 – vienos paskutiniųjų, praleidusios gidų vedamas grupes.
+      Tamsoje fiksuotomis virvėmis užlipome ant keteros ir rytine jos puse kopėme iki **Solvay**
+      (4003 m), kurią pasiekėme 06:35 ir trumpai pailsėjome. Virš būdelės uolos statėjo: ėjome ant
+      keteros ir apie 08:05 pasiekėme petį (Schulter).
+
+
+      Ties pečiu užsidėjome kates. Fiksuotomis virvėmis ir apsnigta ketera **Matterhorn** viršūnę
+      (4478 m) pasiekėme 09:45, gerokai anksčiau, nei buvome nusprendusios grįžti. Viršūnėje praleidome
+      apie 20 minučių.
+
+
+      Leidomės tuo pačiu keliu: iki peties – fiksuotomis virvėmis, žemiau – nulipdami ir tris kartus
+      nusileisdami virve. Solvay ilsėjomės 12:45–13:10. Apatinėje dalyje kelias kartus pametėme takelį,
+      o virš mūsų lipančios grupės kelis kartus numetė akmenų. Hörnlihütte grįžome 15:40, iš viso
+      kopusios {duration}.
+  - date: 2026-08-12
+    title: Nusileidimas į Zermatt
+    text: >-
+      Iš trobelės išėjome 07:40. Schwarzsee pasiekėme 09:05, o Zermatt – 11:20, visą kelią eidami
+      pėsčiomis.
+
+recommendations: >-
+  Maršruto pradžią verta apžiūrėti išvakarėse: pirmosios valandos einamos tamsoje, o apatinėje dalyje
+  daug klaidinančių takelių į birias uolas. Nusileidimui reikia skirti tiek pat laiko, kiek kopimui, ir
+  iš anksto nusistatyti grįžimo laiką.
+
+
+  Žemiau Solvay kopiant po kitomis grupėmis krenta akmenys, todėl šalmas būtinas, o sustoti geriau ne
+  po stačiais kuluarais. Apie 20 kg sveriančios kuprinės čia trukdo: pakanka vienos viengubės virvės,
+  kelių kilpų, kačių ir lengvo ledkirčio. Vietas Hörnlihütte reikia užsisakyti gerokai iš anksto.
+
+breaks:
+  - {date: 2026-08-10, place: Schwarzsee}
+
+gpx: track.gpx
+map:
+  basemap: tiles
+  tile_source: topo
+
+photos:
+  - {file: photos/01-path-to-schwarzsee.jpg, caption: "Takas į Schwarzsee, fone – Matterhorn. (Rasa Pakalnytė, 2026-08-10)"}
+  - {file: photos/02-hornlihutte.jpg, caption: "Hörnlihütte trobelė po Hörnli ketera. (Rasa Pakalnytė, 2026-08-10)"}
+  - {file: photos/03-start-in-the-dark.jpg, caption: "Gabija prie fiksuotų virvių virš trobelės, 04:30. (Rasa Pakalnytė, 2026-08-11)"}
+  - {file: photos/04-rocks-below-solvay.jpg, caption: "Rytinė keteros pusė žemiau Solvay. (Rasa Pakalnytė, 2026-08-11)"}
+  - {file: photos/05-solvay.jpg, caption: "Avarinė būdelė Solvay (4003 m). (Gabija Uolytė, 2026-08-11)"}
+  - {file: photos/06-fixed-ropes.jpg, caption: "Fiksuotos virvės virš peties. (Rasa Pakalnytė, 2026-08-11)"}
+  - {file: photos/07-summit.jpg, caption: "Matterhorn viršūnėje. (Rasa Pakalnytė, 2026-08-11)"}
+  - {file: photos/08-descent.jpg, caption: "Rasa leidžiasi į Hörnlihütte. (Gabija Uolytė, 2026-08-11)"}

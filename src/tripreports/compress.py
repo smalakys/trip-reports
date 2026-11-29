@@ -21,6 +21,7 @@ def web_path(pdf: str | Path) -> Path:
 
 
 def ghostscript() -> str | None:
+    """Path of the Ghostscript executable, or None if it is not installed."""
     return shutil.which("gs")
 
 

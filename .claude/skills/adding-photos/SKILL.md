@@ -6,7 +6,7 @@ description: Add photos or route topos to a trip report in this repo - copy them
 # Adding photos to a trip report
 
 Real trips live in `reports/<trip>/` (git-ignored). Photos go in `reports/<trip>/photos/`, never anywhere
-else in the repository. Read the finished `tajikistan` and `saas-fee` reports' `photos:` lists for the
+else in the repository. Read the `photos:` and `route_topos:` lists of an example in `examples/` for the
 house style before you start.
 
 ## 1. Look at everything first
@@ -32,6 +32,8 @@ house style before you start.
   downsizes, so keep the originals' pixels.
 - Order follows the story of the trip: by capture time (EXIF), day by day, approach to descent. A picture
   without camera data goes next to the one it belongs with (same summit, same place); say so in your reply.
+- On an expedition, pictures of one place belong together even when taken on different days: base camp
+  first, then each climb with its camps before the pictures of the climb itself. Ask if unsure.
 - Place a topo where the report describes that part of the route: `route_topos:` lists them in order and
   the report prints them under the table of route sections ("Atskirų techninių atkarpų aprašymas"). A tall
   diagram gets `size: full` (almost a page, like a vertical photo); the default `half` is small, so two
@@ -41,10 +43,10 @@ house style before you start.
 
 - Format: `"<Lithuanian caption>. (Author Name, YYYY-MM-DD)"`. The author is the person who took the
   picture, the date is the day it was taken (EXIF date, else the day of the event; ask if unknown).
-- Authorship is a fact: **never guess it**. Ask the user, unless this trip's earlier answer holds. The
-  Aiguille Verte rule given by the user: the report's author took the photo, unless the author is alone
-  in it as the subject of a picture someone else must have taken, then the other participant. A selfie
-  with both people in it is the author's own (they hold the phone).
+- Authorship is a fact: **never guess it**. Ask the user once for the trip. A rule users often give: the
+  report's author took every photo, except those where the author is alone in the picture as its subject
+  (then the other participant took it); a selfie with both in it is the author's own. Use such a rule only
+  after the user has confirmed it for this trip.
 - A topo is credited with its source in the same brackets, **without a date**: `(Tibbetts, B. The 4000m
   Peaks of the Alps, Volume I: West)`, the guidebook as in the reference list. It goes on its own line: put
   `\n` before the bracket in the caption.
@@ -52,12 +54,17 @@ house style before you start.
   (check them against the trip text: "Pointe Eveline", not "Evelina"). Every climbing term comes from
   `docs/terminology-lt.md` (skill `lithuanian-terminology`): "šiaurinė siena", "ant keteros", "nusileidimas
   virve". Say which terms you chose that the glossary does not settle.
-- Do not name people the user has not named; first names are fine for participants. No invented facts:
+- Do not name people the user has not named; first names are fine for participants.
+- Say where each picture is: a camp or hut photo names its peak or route ("C2 stovykla Ozodi viršūnės
+  maršrute"), a view names what is seen and from where ("fone – Matterhorn"). No invented facts:
   no altitudes, times or places that the user or the track did not give.
 
 ## 4. Cover and layout
 
 - The cover is `cover.image`; the picture also stays in the photo section unless the user says otherwise.
+  The user may give a sharper or edited version for the cover only: keep the original in the photo section.
+- Never change a photo's aspect ratio; crop or combine pictures (e.g. two portraits into one landscape
+  collage) only when asked.
 - Portrait photos and `size: full` photos get a page each (house rule). Mention the resulting page count
   and offer two portraits per page if it grows long; do not change the layout rule unasked.
 

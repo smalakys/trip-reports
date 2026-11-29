@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=../../schema/trip.schema.json
+# EXAMPLE (kalnų žygių klasė). A fictional trek on a real route: the group, the diary, the times and the
+# pictures are invented; the GPS track is synthetic (routed along OpenStreetMap paths between the stage
+# points, with GPS-like noise), so its distance and ascent differ from guidebook figures. Route facts are
+# given as they are commonly described: check a current guidebook before you rely on them. The pictures
+# in photos/ are drawn, not photographed.
+schema_version: 1
+languages: [lt]
+
+title: Tour du Mont Blanc
+subtitle: Aplink Mont Blanc masyvą per Prancūziją, Italiją ir Šveicariją
+cover:
+  image: photos/cover.jpg
+  kicker: Žygio ataskaita
+
+start_date: 2026-08-15
+end_date: 2026-08-25
+timezone: Europe/Paris
+region: Mont Blanc masyvas
+country: Prancūzija, Italija ir Šveicarija
+kind: Kalnų žygių klasė
+kind_note: nekategorinis žygis
+grade: T3
+grade_system: SAC
+
+participants:
+  - name: Aušra Takienė
+    leader: true
+    reporter: true
+    contact: ausra.takiene@example.com
+    experience:
+      - Tour des Combins
+      - GR20 (Korsika)
+      - Triglav (2 864 m)
+  - name: Vytautas Takas
+    experience:
+      - GR20 (Korsika)
+      - Triglav (2 864 m)
+  - name: Marija Lankutė
+    experience:
+      - Alta Via 1 (Dolomitai)
+      - Rysy (2 501 m)
+  - name: Domas Klajūnas
+    experience:
+      - Alta Via 1 (Dolomitai)
+      - Tatrų žygiai
+
+peaks:
+  - {name: Tête Nord des Fours, elevation_m: 2756, lat: 45.73550, lon: 6.72603, grade: T3, grade_system: SAC}
+  - {name: Le Brévent, elevation_m: 2525, lat: 45.93391, lon: 6.83783, grade: T2, grade_system: SAC}
+
+route_description: >-
+  Tour du Mont Blanc (TMB) – žiedinis kalnų žygio maršrutas aplink Mont Blanc masyvą, apie 170 km
+  ilgio ir apie 10 000 m bendro pakilimo. Jis eina per tris valstybes – Prancūziją, Italiją ir
+  Šveicariją – ir kerta daugybę perėjų, aukščiausios iš jų – beveik 2700 m. Maršrutas gerai pažymėtas, o
+  kiekvieno etapo pabaigoje yra trobelių ar svečių namų, todėl jį galima eiti be palapinės ir didelės
+  kuprinės.
+
+
+  Ėjome klasikine kryptimi – prieš laikrodžio rodyklę – iš Les Houches, per vienuolika dienų. Pasirinkome
+  kelis aukštesnius variantus: per Col des Fours su Tête Nord des Fours viršūne, per Fenêtre d'Arpette ir
+  pro Lac Blanc, o paskutinę dieną per Le Brévent viršūnę.
+
+
+  Manoma, kad pirmasis aplink masyvą 1767 m. apėjo Horace-Bénédict de Saussure, vėliau pirmą kartą
+  įkopęs į Mont Blanc. Šiandien TMB – vienas populiariausių kalnų žygių Europoje: vasarą juo eina
+  tūkstančiai žmonių, todėl nakvynes trobelėse reikia užsisakyti iš anksto.
+
+routes:
+  - name: Tour du Mont Blanc
+    grade: T3
+    grade_system: SAC
+    note: 11 etapų prieš laikrodžio rodyklę
+    sections:
+      - name: Les Houches – Col de Voza – Les Contamines
+        grade: T2
+        note: Per Bionnassay
+      - name: Les Contamines – Col des Fours – Les Chapieux
+        grade: T3
+        note: Col du Bonhomme, Tête Nord des Fours
+      - name: Les Chapieux – Col de la Seigne – Rifugio Elisabetta
+        grade: T2
+        note: Perėja į Italiją
+      - name: Rifugio Elisabetta – Courmayeur
+        grade: T2
+        note: Per Arête du Mont Favre
+      - name: Courmayeur – Rifugio Bonatti
+        grade: T3
+        note: Per Rifugio Bertone ir Mont de la Saxe keterą
+      - name: Rifugio Bonatti – Grand Col Ferret – La Fouly
+        grade: T2
+        note: Perėja į Šveicariją
+      - name: La Fouly – Champex
+        grade: T1
+        note: Slėniu, lengviausias etapas
+      - name: Champex – Fenêtre d'Arpette – Trient
+        grade: T3
+        note: Aukščiausia perėja, akmenų nuobiros
+      - name: Trient – Col de Balme – Tré-le-Champ
+        grade: T2
+        note: Perėja į Prancūziją
+      - name: Tré-le-Champ – Lac Blanc
+        grade: T3
+        note: Kopėčios ir laipteliai uolose
+      - name: Lac Blanc – Le Brévent – Les Houches
+        grade: T2
+        note: Per La Flégère ir Refuge de Bellachat
+
+route_conditions: >-
+  Rugpjūčio viduryje takai buvo sausi, sniego nebuvo net aukščiausiose perėjose. Nuo Fenêtre d'Arpette
+  į abi puses teko eiti stambiomis akmenų nuobiromis, kurios lyjant būna slidžios.
+
+
+  Maršrutas gerai pažymėtas ženklais ir rodyklėmis. Ruože tarp Tré-le-Champ ir Lac Blanc įrengtos
+  metalinės kopėčios ir laipteliai uolose; kitur jokios įrangos nereikia.
+
+tactics: >-
+  Ėjome keturiese, kasdien išeidami 07:00–08:30, kad perėjas pasiektume iki popietinių perkūnijų.
+  Nakvynes trobelėse ir svečių namuose užsisakėme prieš tris mėnesius. Nešėmės tik dienos daiktus,
+  miegmaišių įdėklus ir užkandžius; vakarienę ir pusryčius gaudavome nakvynės vietose. Lietingam
+  orui buvome numatę žemesnius variantus aplink Col des Fours ir Fenêtre d'Arpette, tačiau jų
+  neprireikė.
+
+team_gear:
+  - pirmosios pagalbos vaistinėlė
+  - žemėlapiai ir maršruto vadovas
+personal_gear:
+  - lengvi žygio batai ir lazdos
+  - neperšlampama striukė ir šilti drabužiai
+  - miegmaišio įdėklas
+  - gertuvė ir užkandžiai
+
+accommodation:
+  - {date: 2026-08-15, place: Les Contamines-Montjoie, kind: Svečių namai, altitude_m: 1165}
+  - {date: 2026-08-16, place: Les Chapieux, kind: Svečių namai, altitude_m: 1549}
+  - {date: 2026-08-17, place: Rifugio Elisabetta, kind: Trobelė, altitude_m: 2195}
+  - {date: 2026-08-18, place: Courmayeur, kind: Viešbutis, altitude_m: 1224}
+  - {date: 2026-08-19, place: Rifugio Bonatti, kind: Trobelė, altitude_m: 2025}
+  - {date: 2026-08-20, place: La Fouly, kind: Svečių namai, altitude_m: 1600}
+  - {date: 2026-08-21, place: Relais d'Arpette, kind: Svečių namai, altitude_m: 1627}
+  - {date: 2026-08-22, place: Trient, kind: Svečių namai, altitude_m: 1279}
+  - {date: 2026-08-23, place: Tré-le-Champ, kind: Svečių namai, altitude_m: 1417}
+  - {date: 2026-08-24, place: Refuge du Lac Blanc, kind: Trobelė, altitude_m: 2352}
+
+support: >-
+  Visas nakvynes praleidome prižiūrimose trobelėse, svečių namuose ir viename viešbutyje, kuriuose
+  gaudavome vakarienę ir pusryčius. Kuprinių pervežimo ir gidų paslaugomis nesinaudojome. Į Les Houches
+  atvykome autobusu iš Ženevos oro uosto.
+
+conditions: >-
+  Dešimt dienų iš vienuolikos buvo saulėta, dieną slėniuose iki +28 °C. Rugpjūčio 20 d. Grand Col
+  Ferret buvo debesyje ir pūtė stiprus vėjas, o tos dienos popietę La Fouly lijo. Rugpjūčio 23 d.
+  vakare Tré-le-Champ buvo perkūnija; kitomis dienomis kritulių nebuvo.
+
+days:
+  - date: 2026-08-15
+    title: Les Houches – Col de Voza – Les Contamines
+    text: >-
+      Iš Les Houches išėjome 08:40 ir 11:20 pasiekėme Col de Voza (1650 m). Ten papietavę per
+      Bionnassay nusileidome į Les Contamines-Montjoie, kur atėjome 15:30.
+  - date: 2026-08-16
+    title: Les Contamines – Col des Fours – Les Chapieux
+    text: >-
+      Išėjome 07:15. Pro Notre-Dame de la Gorge senuoju romėnų keliu pakilome į Col du Bonhomme
+      (2329 m, 11:40), o 13:00 pasiekėme Col de la Croix du Bonhomme. Ten pasirinkome aukštesnį variantą
+      per Col des Fours ir 14:40 užkopėme į **Tête Nord des Fours** (2756 m), iš kurios atsivėrė vaizdas į
+      Mont Blanc pietinę pusę. Į Les Chapieux nusileidome 17:50 – tai buvo ilgiausia mūsų diena.
+  - date: 2026-08-17
+    title: Les Chapieux – Col de la Seigne – Rifugio Elisabetta
+    text: >-
+      Išėjome 07:30, pro La Ville des Glaciers pakilome į Col de la Seigne (2515 m) ir 11:50 perėjome į
+      Italiją. Rifugio Elisabetta (2195 m) pasiekėme 14:10 ir likusią dienos dalį ilsėjomės.
+  - date: 2026-08-18
+    title: Rifugio Elisabetta – Courmayeur
+    text: >-
+      Išėjome 07:45 ir Val Veny slėnio šlaitu pakilome į Arête du Mont Favre (2435 m), kurią pasiekėme
+      11:15. Pro Maison Vieille nusileidome į Courmayeur (15:20), kur nakvojome viešbutyje.
+  - date: 2026-08-19
+    title: Courmayeur – Rifugio Bonatti
+    text: >-
+      Iš Courmayeur išėjome 08:30 ir stačiu taku 11:10 pasiekėme Rifugio Bertone (1989 m). Toliau ėjome
+      aukštuoju variantu per Mont de la Saxe keterą, iš kurios matėme visą Grandes Jorasses sieną, ir
+      15:00 atėjome į Rifugio Bonatti (2025 m).
+  - date: 2026-08-20
+    title: Rifugio Bonatti – Grand Col Ferret – La Fouly
+    text: >-
+      Išėjome 07:20. Grand Col Ferret (2537 m) pasiekėme 11:35 debesyje ir stipriame vėjuje, todėl ilgai
+      neužsibuvome. Nusileidę į Šveicariją, 15:45 atėjome į La Fouly; netrukus pradėjo lyti.
+  - date: 2026-08-21
+    title: La Fouly – Champex
+    text: >-
+      Lengviausia diena: Val Ferret slėniu pro Praz-de-Fort nuėjome iki Champex-Lac ir 13:30 apsistojome
+      Relais d'Arpette.
+  - date: 2026-08-22
+    title: Champex – Fenêtre d'Arpette – Trient
+    text: >-
+      Išėjome 06:45, kad perėją pasiektume vėsiu oru. Paskutinę valandą kilome stambiomis akmenų
+      nuobiromis ir 10:50 pasiekėme Fenêtre d'Arpette (2665 m) – aukščiausią žygio perėją. Nuo jos
+      matėsi Glacier du Trient. Į Trient nusileidome 14:40.
+  - date: 2026-08-23
+    title: Trient – Col de Balme – Tré-le-Champ
+    text: >-
+      Išėjome 07:50 ir 11:20 pasiekėme Col de Balme (2191 m) – perėją atgal į Prancūziją. Papietavę
+      Refuge du Col de Balme, nusileidome į Tré-le-Champ (14:30). Vakare praūžė perkūnija.
+  - date: 2026-08-24
+    title: Tré-le-Champ – Lac Blanc
+    text: >-
+      Išėjome 07:30. Metalinėmis kopėčiomis ir laipteliais uolose pakilome į Aiguillette d'Argentière
+      balkoną, o 11:40 pasiekėme Refuge du Lac Blanc (2352 m). Vakare ežere atsispindėjo Mont Blanc
+      masyvas.
+  - date: 2026-08-25
+    title: Lac Blanc – Le Brévent – Les Houches
+    text: >-
+      Išėjome 07:40 ir pro La Flégère (09:30) balkoniniu taku nuėjome iki **Le Brévent** (2525 m), kurią
+      pasiekėme 13:00. Pro Refuge de Bellachat nusileidome beveik 1500 m į Les Houches ir 17:10 užbaigėme
+      ratą ten, kur jį pradėjome.
+
+recommendations: >-
+  Nakvynes trobelėse liepą ir rugpjūtį reikia užsisakyti prieš kelis mėnesius, ypač Rifugio Bonatti
+  ir Refuge du Lac Blanc. Italijos ir Šveicarijos trobelėse ne visur galima atsiskaityti kortele,
+  todėl verta turėti grynųjų eurų ir frankų.
+
+
+  Aukštesni variantai per Col des Fours ir Fenêtre d'Arpette verti papildomų pastangų, tačiau lyjant ar
+  esant rūkui geriau rinktis pagrindinį maršrutą: akmenų nuobiros tada slidžios, o orientuotis sunku.
+  Tarp Tré-le-Champ ir Lac Blanc yra metalinių kopėčių, kurios gali būti nemalonios bijantiems aukščio;
+  jas galima apeiti.
+
+gpx: track.gpx
+map:
+  basemap: tiles
+  tile_source: topo
+
+photos:
+  - {file: photos/01-col-de-voza.jpg, caption: "Col de Voza, pirmoji žygio diena. (Aušra Takienė, 2026-08-15)"}
+  - {file: photos/02-tete-nord-des-fours.jpg, caption: "Tête Nord des Fours viršūnėje. (Aušra Takienė, 2026-08-16)"}
+  - {file: photos/03-col-de-la-seigne.jpg, caption: "Col de la Seigne: perėja į Italiją. (Domas Klajūnas, 2026-08-17)"}
+  - {file: photos/04-elisabetta.jpg, caption: "Rifugio Elisabetta vakare. (Aušra Takienė, 2026-08-17)"}
+  - {file: photos/05-mont-favre-balcony.jpg, caption: "Vytautas ant Arête du Mont Favre. (Aušra Takienė, 2026-08-18)"}
+  - {file: photos/06-bonatti.jpg, caption: "Rytas prie Rifugio Bonatti. (Marija Lankutė, 2026-08-20)"}
+  - {file: photos/07-grand-col-ferret.jpg, caption: "Grand Col Ferret debesyje. (Aušra Takienė, 2026-08-20)"}
+  - {file: photos/08-fenetre-d-arpette.jpg, caption: "Paskutiniai metrai iki Fenêtre d'Arpette. (Aušra Takienė, 2026-08-22)"}
+  - {file: photos/09-col-de-balme.jpg, caption: "Refuge du Col de Balme. (Domas Klajūnas, 2026-08-23)"}
+  - {file: photos/10-lac-blanc.jpg, caption: "Lac Blanc vakare. (Aušra Takienė, 2026-08-24)"}
+  - {file: photos/11-brevent.jpg, caption: "Le Brévent viršūnėje, paskutinė žygio diena. (Vytautas Takas, 2026-08-25)"}

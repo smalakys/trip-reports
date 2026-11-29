@@ -26,18 +26,22 @@ SOURCES = {
 
 @dataclass
 class Basemap:
+    """A map image with its extent in web-mercator metres and the attribution to print under it."""
+
     image: Image.Image
     extent: tuple[float, float, float, float]   # xmin, xmax, ymin, ymax in web mercator metres
     attribution: str
 
 
 def merc_to_lonlat(x: float, y: float) -> tuple[float, float]:
+    """Convert web-mercator metres to longitude and latitude in degrees."""
     lon = math.degrees(x / R_MERC)
     lat = math.degrees(2 * math.atan(math.exp(y / R_MERC)) - math.pi / 2)
     return lon, lat
 
 
 def _fetch(extent, source: str, zoom: int | None, max_zoom: int = 16) -> Basemap:
+    """Download the tiles covering ``extent`` (web-mercator metres) from ``source`` as one image."""
     import contextily as cx
 
     name, attribution = SOURCES[source]
@@ -64,7 +68,7 @@ def _trim(bm: Basemap, extent: tuple[float, float, float, float], max_px: int) -
     new_extent = (xmin + box[0] / w * (xmax - xmin), xmin + box[2] / w * (xmax - xmin),
                   ymax - box[3] / h * (ymax - ymin), ymax - box[1] / h * (ymax - ymin))
     if im.size[0] > max_px:
-        im = im.resize((max_px, round(im.size[1] * max_px / im.size[0])), Image.LANCZOS)
+        im = im.resize((max_px, round(im.size[1] * max_px / im.size[0])), Image.Resampling.LANCZOS)
     return Basemap(im, new_extent, bm.attribution)
 
 
@@ -72,7 +76,8 @@ def load_basemap(trip_dir: Path, extent: tuple[float, float, float, float], sour
                  zoom: int | None = None, name: str = "basemap", max_zoom: int = 16) -> Basemap:
     """Return the cached basemap for the trip, fetching and caching it on first use.
 
-    ``name`` picks the cache files (``<name>.jpg`` and ``<name>.json``): a zoomed-in map has its own."""
+    ``name`` picks the cache files (``<name>.jpg`` and ``<name>.json``): a zoomed-in map has its own.
+    """
     if source not in SOURCES:
         raise ValueError(f"unknown tile source {source!r}; choose from {sorted(SOURCES)}")
     jpg, meta = trip_dir / f"{name}.jpg", trip_dir / f"{name}.json"

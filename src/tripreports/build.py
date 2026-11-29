@@ -20,6 +20,8 @@ from .theme import load_theme
 
 @dataclass
 class BuildResult:
+    """What a build produced: the PDF, its web copy, page images, the analysis and any warnings."""
+
     pdf: Path
     build_dir: Path
     analysis: Analysis
@@ -30,6 +32,7 @@ class BuildResult:
 
 
 def _check_files(trip: Trip, trip_dir: Path) -> None:
+    """Raise ``FileNotFoundError`` naming every file the trip file lists that does not exist."""
     missing = [p for p in [*(f.file for f in trip.gpx_files()), trip.cover.image, *(ph.file for ph in trip.photos),
                                                                  *(tp.file for tp in trip.route_topos)]
                if not (trip_dir / p).exists()]
@@ -64,6 +67,7 @@ def build_report(
     keep_build_dir: bool = True,
     web: bool = True,
 ) -> BuildResult:
+    """Build the PDF of one trip folder in one language (plus its web copy and page images)."""
     trip, trip_dir = load_trip(trip_dir)
     lang = lang or trip.languages[0]
     Locale(lang)  # fail early for unsupported languages
@@ -183,7 +187,7 @@ def build_report(
                 profile="assets/elevation-profile-overview.svg", profile_ratio=prof)
 
     alt_file, alt_ratio = None, 0.0
-    if an.expedition:
+    if an.expedition and trip.base_camp:
         index = {d.date: i for i, d in enumerate(an.expedition)}
         summits = [(p.name, p.elevation_m, index[p.time.date()]) for p in an.peaks
                    if p.time is not None and p.time.date() in index]
@@ -205,7 +209,8 @@ def build_report(
                     profile=first.profile, profile_ratio=first.profile_ratio,
                     detail=first.detail, detail_ratio=first.detail_ratio, detail_under=first.detail_under,
                     acc=acc_file, acc_ratio=acc_ratio, acc_delta_m=acc_delta, photos=photos, topos=topos,
-                    groups=figures if an.groups else [], overview=overview, alt_chart=alt_file, alt_chart_ratio=alt_ratio)
+                    groups=figures if an.groups else [], overview=overview, alt_chart=alt_file,
+                    alt_chart_ratio=alt_ratio)
     doc = build_document(trip, an, assets, theme, lang)
     (build_dir / "data.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     render_pdf(doc, out_pdf, build_dir)

@@ -33,6 +33,8 @@ PX = 0.75  # points per CSS px
 
 @dataclass
 class PeakMark:
+    """A summit to mark on the profile and the map."""
+
     name: str
     elevation_m: float
     time: dt.datetime | None  # local time of the summit, if known
@@ -65,6 +67,7 @@ class Fonts:
     """Font properties for the three token families."""
 
     def __init__(self, theme: dict):
+        """Font properties for the figures from the theme's type scale."""
         t = theme["type"]
         self.sans = FontProperties(family=theme["fonts"]["sans"], weight=400, size=t["body-sm"]["size"])
         self.sans_semibold = FontProperties(family=theme["fonts"]["sans"], weight=600,
@@ -76,6 +79,7 @@ class Fonts:
 
 
 def setup_style(theme: dict) -> Fonts:
+    """Register the bundled fonts and set matplotlib's style from the theme; return the fonts."""
     for ttf in FONTS_DIR.glob("*.ttf"):
         font_manager.fontManager.addfont(str(ttf))
     c = theme["colors"]
@@ -100,6 +104,7 @@ def setup_style(theme: dict) -> Fonts:
 
 
 def _halo(color: str, w: float = 2.5):
+    """A path effect that outlines text in ``color`` so it reads over lines and maps."""
     return [pe.withStroke(linewidth=w, foreground=color)]
 
 
@@ -118,10 +123,12 @@ def _style_cartesian(ax, theme: dict, fonts: Fonts) -> None:
 
 
 def _round_floor(v: float, step: float) -> float:
+    """``v`` rounded down to a multiple of ``step``."""
     return math.floor(v / step) * step
 
 
 def _alt_ticks(lo: float, hi: float, step: float = 500.0) -> list[float]:
+    """Altitude tick values from ``lo`` to ``hi`` every ``step``."""
     return [float(v) for v in np.arange(lo, hi + 0.001, step)]
 
 
@@ -177,7 +184,8 @@ def _flag_layout(labels: list[tuple[float, float]], left_limit: float) -> list[t
     clean = search(0, [])
     if clean is not None:
         return clean
-    out, items = [], []
+    out: list[tuple[int, str]] = []
+    items: list[tuple[float, float, float, int]] = []
     for xc, w in labels:   # no clean layout: greedy, rows only kept apart
         sides = options(xc, w)[:2]
         choice = next(((r, s) for r, s in sides if not clashes(items, xc, w, r, s, True)), None)
@@ -194,8 +202,10 @@ def _flag_layout(labels: list[tuple[float, float]], left_limit: float) -> list[t
 # --------------------------------------------------------------------------------------------
 
 def _strip_rows(extents: list[tuple[float, float]], pad: float = 6.0) -> list[int]:
-    """Row for each label in a strip, given its (x0, x1) in pixels: the lowest row where it does not
-    overlap a label already placed (``pad`` pixels apart)."""
+    """Row for each label in a strip, given its (x0, x1) in pixels.
+
+    Each label takes the lowest row where it does not overlap a label already placed (``pad`` pixels apart).
+    """
     rows: list[int] = []
     placed: list[tuple[float, float, int]] = []
     for x0, x1 in extents:
@@ -263,14 +273,14 @@ def elevation_profile(
     ax.set_xlim(t[0], t[-1])
 
     # Summit labels: elevation in the `peak` weight over the name, hanging beside a leader.
-    marks = sorted((p for p in peaks if p.time is not None), key=lambda p: p.time)
+    marks = sorted(((p, p.time) for p in peaks if p.time is not None), key=lambda pt: pt[1])
     ax.set_ylim(lo, hi_data + 100)
     ticks = _alt_ticks(lo, hi_data, 500.0 if hi_data - lo <= 2500 else 1000.0)
     ax.set_yticks(ticks)
     ax.set_yticklabels([loc.num(v) for v in ticks])
     labels = []
-    for p in marks:
-        x = mdates.date2num(p.time.replace(tzinfo=None))
+    for p, when in marks:
+        x = mdates.date2num(when.replace(tzinfo=None))
         name = ax.annotate(p.name, (x, hi_data), xytext=(0, 0), textcoords="offset points",
                            ha="right", va="bottom", fontproperties=fonts.muted, color=c["ink-muted"],
                            zorder=6, path_effects=_halo(c["surface-000"]))
@@ -282,17 +292,17 @@ def elevation_profile(
     # rest labels: horizontal, centred on their grey band, in a strip at the top of the plot
     rest_texts = []
     for i, (a, b) in enumerate(rest_spans):
-        name = rest_labels[i] if rest_labels and i < len(rest_labels) else None
-        if name or (b - a) > dt.timedelta(hours=5):
+        rest_name = rest_labels[i] if rest_labels and i < len(rest_labels) else None
+        if rest_name or (b - a) > dt.timedelta(hours=5):
             a_, b_ = a.replace(tzinfo=None), b.replace(tzinfo=None)
             rest_texts.append(ax.annotate(
-                name or loc.ui("night"), (mdates.date2num(a_ + (b_ - a_) / 2), 1.0),
+                rest_name or loc.ui("night"), (mdates.date2num(a_ + (b_ - a_) / 2), 1.0),
                 xycoords=("data", "axes fraction"), xytext=(0, -3), textcoords="offset points",
                 ha="center", va="top", fontproperties=fonts.muted, color=c["ink-muted"], zorder=4,
                 path_effects=_halo(c["surface-200"], 2.5)))
     fig.subplots_adjust(left=0.075, right=0.995, top=0.99, bottom=0.1)
     fig.canvas.draw()
-    renderer = fig.canvas.get_renderer()
+    renderer = fig.canvas.get_renderer()  # type: ignore[attr-defined]  # the Agg canvas has one
 
     geometry = [(ax.transData.transform((x, 0))[0],
                  max(name.get_window_extent(renderer).width, num.get_window_extent(renderer).width))
@@ -316,7 +326,7 @@ def elevation_profile(
         for ann, dy in ((name, 0), (num, 11)):
             ann.xy = (x, y_label)
             ann.set_position((off, dy))
-            ann.set_ha(side)
+            ann.set_horizontalalignment("right" if side == "right" else "left")
         ax.plot([x, x], [p.elevation_m + 30, y_label - 2 / pts_per_m], color=c["line-strong"], lw=0.5,
                 zorder=4)
         ax.plot([x], [p.elevation_m], marker="o", ms=6 * PX, mfc=c["surface-000"],
@@ -324,8 +334,10 @@ def elevation_profile(
 
     # Axes: ISO day labels centred on each day, hairlines at midnight, rests labelled.
     labelled, midnights = _day_axis(naive[0], naive[-1])
-    ax.set_xticks([mdates.date2num(c) for _, c in labelled])
-    ax.set_xticklabels([loc.short_date(d) for d, _ in labelled])
+    # ISO dates, as many as fit side by side: every day, or every second, third ... day
+    shown = labelled[::max(1, math.ceil(len(labelled) / 7))]
+    ax.set_xticks([mdates.date2num(c) for _, c in shown])
+    ax.set_xticklabels([loc.short_date(d) for d, _ in shown])
     # midnight lines stop at the highest point, below the summit labels
     ax.vlines([mdates.date2num(m) for m in midnights], lo, hi_data, color=c["line"], lw=0.75,
               zorder=0.5)
@@ -408,8 +420,10 @@ def acclimatisation_chart(
 
 
 def day_filled(day: AltDay, base_m: float) -> bool:
-    """Whether a day counts as the way up (orange) rather than the way down (grey): it ended at least as
-    high as it started, except a day that never left base camp."""
+    """Whether a day counts as the way up (orange) rather than the way down (grey).
+
+    A day is on the way up when it ended at least as high as it started, except a day that never left base camp.
+    """
     if day.high_m - day.low_m < 1 and day.close_m <= base_m:
         return False
     return day.close_m >= day.open_m
@@ -506,6 +520,7 @@ def altitude_chart(
 # --------------------------------------------------------------------------------------------
 
 def _merc(lat, lon):
+    """Web-mercator x and y in metres of latitudes and longitudes."""
     lat, lon = np.asarray(lat, float), np.asarray(lon, float)
     x = R_MERC * np.radians(lon)
     y = R_MERC * np.log(np.tan(np.pi / 4 + np.radians(lat) / 2))
@@ -513,6 +528,7 @@ def _merc(lat, lon):
 
 
 def _nice_step(span_m: float) -> float:
+    """A round scale-bar length (1, 2 or 5 times a power of ten) about a quarter of ``span_m``."""
     target = span_m / 4
     mag = 10 ** math.floor(math.log10(target))
     for m in (1, 2, 5, 10):
@@ -537,6 +553,7 @@ class MapView:
 
     @property
     def extent(self) -> tuple[float, float, float, float]:
+        """The view as (xmin, xmax, ymin, ymax) in web-mercator metres."""
         return (*self.xlim, *self.ylim)
 
 
@@ -563,8 +580,10 @@ def map_view(track: Track) -> MapView:
 
 def detail_view(track: Track, above_m: float | None = None, bounds: list[float] | None = None,
                 ratio: float = 0.55) -> MapView:
-    """A window on part of the track: where it is above ``above_m``, or the ``bounds`` box
-    [south, west, north, east]. The whole track is still drawn; what lies outside is cropped."""
+    """A window on part of the track: where it is above ``above_m``, or the ``bounds`` box.
+
+    ``bounds`` is [south, west, north, east]. The whole track is still drawn; what lies outside is cropped.
+    """
     full = map_view(track)
     if bounds is not None:
         (x0, x1), (y0, y1) = _merc([bounds[0], bounds[2]], [bounds[1], bounds[3]])
@@ -664,7 +683,7 @@ def route_map(
     else:
         ax.plot(x, y, color=c["series-1"], lw=2 * PX * 1.3, solid_joinstyle="round", zorder=4)
 
-    badges = []
+    badges: list[tuple[float, float]] = []
     pt = 2 * half_w / (width_in * 72)    # data units per point
 
     def shown(px, py) -> bool:    # a zoomed-in map crops the track: markers outside the window are left out
@@ -703,7 +722,7 @@ def route_map(
         badges.append((fx, fy))
 
     fig.canvas.draw()
-    renderer = fig.canvas.get_renderer()
+    renderer = fig.canvas.get_renderer()  # type: ignore[attr-defined]  # the Agg canvas has one
     occupied = []
     for bx, by in badges:
         px, py = ax.transData.transform((bx, by))
@@ -771,7 +790,7 @@ def route_map(
             color=c["ink"], zorder=9, path_effects=_halo(c["surface-100"]))
     nx, ny = cx_ + half_w * 0.93, cy_ + half_h * 0.80
     ax.annotate("", xy=(nx, ny + half_h * 0.10), xytext=(nx, ny), zorder=9,
-                arrowprops=dict(arrowstyle="-|>", color=c["ink"], lw=1.0, mutation_scale=7))
+                arrowprops={"arrowstyle": "-|>", "color": c["ink"], "lw": 1.0, "mutation_scale": 7})
     ax.text(nx, ny + half_h * 0.13, loc.ui("north"), ha="center", va="bottom",
             fontproperties=fonts.peak, color=c["ink"], zorder=9)
 
